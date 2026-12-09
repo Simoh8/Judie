@@ -754,7 +754,7 @@ See you there!
         <p class="intro" style="margin-bottom: 0; font-size: 14px; color: #64748b;">Please join the meeting a few minutes before the scheduled start time. See you there!</p>
       </div>
       <div class="footer">
-        <p>&copy; 2026 Flown. All rights reserved.</p>
+        <p>&copy; 2026 Actually Doing. All rights reserved.</p>
         <p>This is an automated notification. Please do not reply directly to this email.</p>
       </div>
     </div>
@@ -2653,9 +2653,9 @@ Subject: {message_obj.get_subject_display()}
             )
 
         subject = f"Re: {message_obj.get_subject_display()}"
-        plain_message = f"Hi {message_obj.name},\n\n{reply_body}\n\n--\nThe Flown Team"
+        plain_message = f"Hi {message_obj.name},\n\n{reply_body}\n\n--\nThe Actually Doing Team"
         html_message = EmailService.generate_base_html_template(
-            title="Message from Flown",
+            title="Message from Actually Doing",
             content=f'''
             <p style="font-size: 16px; line-height: 24px; color: #475569; margin-top: 0;">
               Hi {message_obj.name},
@@ -2663,7 +2663,7 @@ Subject: {message_obj.get_subject_display()}
             <p style="font-size: 16px; line-height: 24px; color: #475569; white-space: pre-wrap;">{reply_body}</p>
             <p style="font-size: 16px; line-height: 24px; color: #475569; margin-bottom: 0;">
               Thanks,<br>
-              <strong>The Flown Team</strong>
+              <strong>The Actually Doing Team</strong>
             </p>
             ''',
             preheader=f"Re: {message_obj.get_subject_display()}"

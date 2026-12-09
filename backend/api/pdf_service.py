@@ -1,5 +1,5 @@
 """
-PDF Invoice Generation Service for Flown Application
+PDF Invoice Generation Service for Actually Doing Application
 Generates professional PDF invoices for subscription payments
 """
 
@@ -80,7 +80,7 @@ class PDFInvoiceService:
             
             # Company information
             company_data = [
-                [Paragraph("<b>Flown</b>", bold_style),
+                [Paragraph("<b>Actually Doing</b>", bold_style),
                  Paragraph("Actually Doing", normal_style)],
                 [Paragraph("", normal_style),
                  Paragraph("actuallydoing@gmail.com", normal_style)],

@@ -1,5 +1,5 @@
 """
-Reusable Email Service for Flown Application
+Reusable Email Service for Actually Doing Application
 Provides a centralized way to send various types of emails with consistent styling
 """
 
@@ -164,7 +164,7 @@ class EmailService:
         {content}
       </div>
       <div class="footer">
-        <p>&copy; 2026 Flown. All rights reserved.</p>
+        <p>&copy; 2026 Actually Doing. All rights reserved.</p>
         <p>This is an automated notification. Please do not reply directly to this email.</p>
       </div>
     </div>
@@ -189,11 +189,11 @@ class EmailService:
         Returns:
             bool: True if email was sent successfully
         """
-        subject = "Reset Your Flown Password"
+        subject = "Reset Your Actually Doing Password"
         
         plain_message = f'''Hi {user_name},
 
-We received a request to reset your password for your Flown account.
+We received a request to reset your password for your Actually Doing account.
 
 Click the link below to reset your password:
 {reset_link}
@@ -203,14 +203,14 @@ This link will expire in 1 hour for security reasons.
 If you didn't request this password reset, please ignore this email and your password will remain unchanged.
 
 Thanks,
-The Flown Team'''
+The Actually Doing Team'''
         
         html_content = f'''
         <p style="font-size: 18px; font-weight: 600; margin-top: 0; margin-bottom: 16px; color: #0f172a;">
           Hi {user_name},
         </p>
         <p style="font-size: 16px; line-height: 24px; color: #475569; margin-bottom: 24px;">
-          We received a request to reset your password for your Flown account. Click the button below to securely reset your password.
+          We received a request to reset your password for your Actually Doing account. Click the button below to securely reset your password.
         </p>
         
         <div style="text-align: center; margin: 32px 0;">
@@ -229,14 +229,14 @@ The Flown Team'''
         
         <p style="font-size: 16px; line-height: 24px; color: #475569; margin-bottom: 0;">
           Thanks,<br>
-          <strong>The Flown Team</strong>
+          <strong>The Actually Doing Team</strong>
         </p>
         '''
         
         html_message = EmailService.generate_base_html_template(
             title="Reset Your Password",
             content=html_content,
-            preheader="Reset your Flown password"
+            preheader="Reset your Actually Doing password"
         )
         
         return EmailService.send_email(to_email, subject, plain_message, html_message)
@@ -256,23 +256,23 @@ The Flown Team'''
         Returns:
             bool: True if email was sent successfully
         """
-        subject = "Your Flown Password Has Been Reset"
+        subject = "Your Actually Doing Password Has Been Reset"
         
         plain_message = f'''Hi {user_name},
 
-Your Flown password has been successfully reset.
+Your Actually Doing password has been successfully reset.
 
 If you didn't make this change, please contact our support team immediately.
 
 Thanks,
-The Flown Team'''
+The Actually Doing Team'''
         
         html_content = f'''
         <p style="font-size: 18px; font-weight: 600; margin-top: 0; margin-bottom: 16px; color: #0f172a;">
           Hi {user_name},
         </p>
         <p style="font-size: 16px; line-height: 24px; color: #475569; margin-bottom: 24px;">
-          Your Flown password has been successfully reset.
+          Your Actually Doing password has been successfully reset.
         </p>
         
         <div class="card">
@@ -283,7 +283,7 @@ The Flown Team'''
         
         <p style="font-size: 16px; line-height: 24px; color: #475569; margin-bottom: 0;">
           Thanks,<br>
-          <strong>The Flown Team</strong>
+          <strong>The Actually Doing Team</strong>
         </p>
         '''
         
@@ -439,7 +439,7 @@ You can renew your subscription by visiting: {renewal_link}
 If you have any questions or need assistance, please don't hesitate to contact our support team.
 
 Thanks,
-The Flown Team'''
+The Actually Doing Team'''
         
         html_content = f'''
         <p style="font-size: 18px; font-weight: 600; margin-top: 0; margin-bottom: 16px; color: #0f172a;">
@@ -465,7 +465,7 @@ The Flown Team'''
         
         <p style="font-size: 16px; line-height: 24px; color: #475569; margin-bottom: 0;">
           Thanks,<br>
-          <strong>The Flown Team</strong>
+          <strong>The Actually Doing Team</strong>
         </p>
         '''
         
@@ -516,10 +516,10 @@ Payment Details:
 
 You can download your invoice from: {invoice_download_link}
 
-Your subscription is now active. Enjoy your continued access to Flown!
+Your subscription is now active. Enjoy your continued access to Actually Doing!
 
 Thanks,
-The Flown Team'''
+The Actually Doing Team'''
         
         html_content = f'''
         <p style="font-size: 18px; font-weight: 600; margin-top: 0; margin-bottom: 16px; color: #0f172a;">
@@ -557,13 +557,13 @@ The Flown Team'''
         
         <div class="card" style="background-color: #f0fdf4; border-color: #86efac;">
           <p style="font-size: 14px; line-height: 20px; color: #166534; margin: 0;">
-            <strong>✅ Payment Successful:</strong> Your subscription is now active. Enjoy your continued access to Flown!
+            <strong>✅ Payment Successful:</strong> Your subscription is now active. Enjoy your continued access to Actually Doing!
           </p>
         </div>
         
         <p style="font-size: 16px; line-height: 24px; color: #475569; margin-bottom: 0;">
           Thanks,<br>
-          <strong>The Flown Team</strong>
+          <strong>The Actually Doing Team</strong>
         </p>
         '''
         

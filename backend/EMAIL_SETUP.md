@@ -1,6 +1,6 @@
 # Email Configuration Setup
 
-The Flown application now includes email functionality for password reset and other notifications. This guide explains how to configure email settings.
+The Actually Doing application now includes email functionality for password reset and other notifications. This guide explains how to configure email settings.
 
 ## Email Configuration
 
