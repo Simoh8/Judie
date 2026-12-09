@@ -411,7 +411,6 @@ export default function AdminPaymentsPage() {
               </div>
             )}
           </div>
-        </div>
 
         {/* Reconciliation Modal */}
         {showReconcileModal && selectedPurchase && (

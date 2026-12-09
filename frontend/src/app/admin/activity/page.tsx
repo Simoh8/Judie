@@ -299,7 +299,6 @@ export default function AdminActivityPage() {
               </div>
             </div>
           )}
-        </div>
 
         <ActivityDetailsModal
           activity={showActivityModal}

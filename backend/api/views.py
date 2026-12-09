@@ -2638,3 +2638,43 @@ Subject: {message_obj.get_subject_display()}
             {'success': True, 'message': ContactMessageSerializer(serializer.instance).data},
             status=status.HTTP_201_CREATED
         )
+
+    @action(detail=True, methods=['post'])
+    @permission_classes([permissions.IsAdminUser])
+    def reply(self, request, pk=None):
+        """Send an email reply to the contact and mark the message as replied"""
+        message_obj = self.get_object()
+        reply_body = (request.data.get('message') or '').strip()
+
+        if not reply_body:
+            return Response(
+                {'success': False, 'error': 'Reply message is required'},
+                status=status.HTTP_400_BAD_REQUEST
+            )
+
+        subject = f"Re: {message_obj.get_subject_display()}"
+        plain_message = f"Hi {message_obj.name},\n\n{reply_body}\n\n--\nThe Flown Team"
+        html_message = EmailService.generate_base_html_template(
+            title="Message from Flown",
+            content=f'''
+            <p style="font-size: 16px; line-height: 24px; color: #475569; margin-top: 0;">
+              Hi {message_obj.name},
+            </p>
+            <p style="font-size: 16px; line-height: 24px; color: #475569; white-space: pre-wrap;">{reply_body}</p>
+            <p style="font-size: 16px; line-height: 24px; color: #475569; margin-bottom: 0;">
+              Thanks,<br>
+              <strong>The Flown Team</strong>
+            </p>
+            ''',
+            preheader=f"Re: {message_obj.get_subject_display()}"
+        )
+
+        EmailService.send_email(message_obj.email, subject, plain_message, html_message)
+
+        message_obj.status = 'replied'
+        message_obj.save(update_fields=['status', 'updated_at'])
+
+        return Response({
+            'success': True,
+            'message': ContactMessageSerializer(message_obj).data,
+        })

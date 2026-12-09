@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import Link from "next/link";
 import { Home, Calendar, Users, DollarSign, Settings, BarChart3, ChevronDown, ChevronRight, Mail } from "lucide-react";
 
 interface NavItem {
@@ -104,7 +105,7 @@ export default function AdminSidebar({ activeItem = 'dashboard' }: AdminSidebarP
                   {isExpanded && (
                     <div className="mt-1 ml-2 space-y-1">
                       {category.items.map((item) => (
-                        <a
+                        <Link
                           key={item.id}
                           href={item.href}
                           className={`w-full flex items-center gap-3 px-3 py-2 rounded-lg text-sm font-medium transition-colors ${
@@ -115,7 +116,7 @@ export default function AdminSidebar({ activeItem = 'dashboard' }: AdminSidebarP
                         >
                           {item.icon}
                           {item.label}
-                        </a>
+                        </Link>
                       ))}
                     </div>
                   )}

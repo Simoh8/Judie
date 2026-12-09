@@ -36,6 +36,9 @@ export default function AdminContactPage() {
   const [error, setError] = useState<string | null>(null);
   const [selected, setSelected] = useState<ContactMessage | null>(null);
   const [updating, setUpdating] = useState<number | null>(null);
+  const [replyTarget, setReplyTarget] = useState<ContactMessage | null>(null);
+  const [replyText, setReplyText] = useState("");
+  const [sendingReply, setSendingReply] = useState(false);
 
   const isAdmin = user?.isStaff || user?.email === 'admin@actuallydoing.com';
 
@@ -101,6 +104,33 @@ export default function AdminContactPage() {
     }
   };
 
+  const sendReply = async () => {
+    if (!replyTarget || !replyText.trim()) return;
+    try {
+      setSendingReply(true);
+      setError(null);
+      const response = await fetch(`/api/contact/${replyTarget.id}/reply`, {
+        method: 'POST',
+        headers: getAuthHeaders(),
+        body: JSON.stringify({ message: replyText.trim() }),
+      });
+      const data = await response.json();
+      if (response.ok && data.message) {
+        setMessages((prev) => prev.map((m) => (m.id === replyTarget.id ? data.message : m)));
+        if (selected?.id === replyTarget.id) setSelected(data.message);
+        setReplyTarget(null);
+        setReplyText("");
+      } else {
+        setError(data.error || 'Failed to send reply');
+      }
+    } catch (err) {
+      console.error("Failed to send reply:", err);
+      setError('Failed to send reply');
+    } finally {
+      setSendingReply(false);
+    }
+  };
+
   const deleteMessage = async (id: number) => {
     if (!window.confirm('Delete this message? This cannot be undone.')) return;
     try {
@@ -125,11 +155,12 @@ export default function AdminContactPage() {
 
   const filteredMessages = messages.filter((m) => {
     const term = searchTerm.toLowerCase();
+    const haystack = (v: unknown) => String(v ?? '').toLowerCase();
     return (
-      (m.name || '').toLowerCase().includes(term) ||
-      (m.email || '').toLowerCase().includes(term) ||
-      (m.message || '').toLowerCase().includes(term) ||
-      (m.subjectDisplay || m.subject || '').toLowerCase().includes(term)
+      haystack(m.name).includes(term) ||
+      haystack(m.email).includes(term) ||
+      haystack(m.message).includes(term) ||
+      haystack(m.subjectDisplay || m.subject).includes(term)
     );
   });
 
@@ -378,13 +409,16 @@ export default function AdminContactPage() {
               <div className="whitespace-pre-wrap text-foreground/80">{selected.message}</div>
             </div>
             <div className="p-6 border-t border-ios-gray-200 dark:border-ios-gray-700 flex flex-wrap gap-3">
-              <a
-                href={`mailto:${selected.email}?subject=Re: ${selected.subjectDisplay}`}
+              <button
+                onClick={() => {
+                  setReplyText("");
+                  setReplyTarget(selected);
+                }}
                 className="flex items-center gap-2 px-4 py-2 bg-blue-600 text-white rounded-xl text-sm font-medium hover:bg-blue-700 transition-colors"
               >
                 <Reply size={16} />
                 Reply via Email
-              </a>
+              </button>
               {selected.status !== 'read' && selected.status !== 'replied' && (
                 <button
                   onClick={() => updateStatus(selected.id, 'read')}
@@ -418,6 +452,50 @@ export default function AdminContactPage() {
               >
                 <Trash2 size={16} />
                 Delete
+              </button>
+            </div>
+          </div>
+        </div>
+      )}
+
+      {/* Reply Modal */}
+      {replyTarget && (
+        <div className="fixed inset-0 z-[60] flex items-center justify-center p-4 bg-black/50" onClick={() => !sendingReply && setReplyTarget(null)}>
+          <div
+            className="bg-white dark:bg-ios-gray-800 rounded-2xl shadow-xl w-full max-w-2xl"
+            onClick={(e) => e.stopPropagation()}
+          >
+            <div className="p-6 border-b border-ios-gray-200 dark:border-ios-gray-700">
+              <h2 className="text-xl font-bold text-foreground">Reply to {replyTarget.name}</h2>
+              <p className="text-sm text-foreground/60 mt-1">
+                To: {replyTarget.email} · Subject: Re: {replyTarget.subjectDisplay}
+              </p>
+            </div>
+            <div className="p-6">
+              <textarea
+                value={replyText}
+                onChange={(e) => setReplyText(e.target.value)}
+                rows={8}
+                placeholder="Write your reply..."
+                className="w-full px-4 py-3 rounded-xl border border-ios-gray-200 dark:border-ios-gray-700 bg-transparent focus:outline-none focus:ring-2 focus:ring-blue-500 text-foreground resize-none"
+                autoFocus
+              />
+            </div>
+            <div className="p-6 border-t border-ios-gray-200 dark:border-ios-gray-700 flex justify-end gap-3">
+              <button
+                onClick={() => setReplyTarget(null)}
+                disabled={sendingReply}
+                className="px-4 py-2 bg-ios-gray-100 dark:bg-ios-gray-700 text-foreground rounded-xl text-sm font-medium hover:bg-ios-gray-200 dark:hover:bg-ios-gray-600 transition-colors disabled:opacity-50"
+              >
+                Cancel
+              </button>
+              <button
+                onClick={sendReply}
+                disabled={sendingReply || !replyText.trim()}
+                className="flex items-center gap-2 px-4 py-2 bg-blue-600 text-white rounded-xl text-sm font-medium hover:bg-blue-700 transition-colors disabled:opacity-50"
+              >
+                <Reply size={16} />
+                {sendingReply ? "Sending..." : "Send Reply"}
               </button>
             </div>
           </div>
