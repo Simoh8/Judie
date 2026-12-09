@@ -6,6 +6,7 @@ import Link from "next/link";
 import { Menu, X, User, ChevronDown, LayoutDashboard, CalendarDays, UserCircle, LogOut, ShieldCheck, CreditCard } from "lucide-react";
 import { useAuth } from "@/contexts/AuthContext";
 import AuthModal from "./AuthModal";
+import ThemeToggle from "./ThemeToggle";
 
 export default function Navbar() {
   const pathname = usePathname();
@@ -94,10 +95,11 @@ export default function Navbar() {
 
             {/* Desktop right section */}
             <div className="hidden md:flex items-center gap-4">
+              <ThemeToggle />
               {loading ? (
                 <div className="flex items-center gap-3 animate-pulse">
-                  <div className="w-8 h-8 bg-foreground/10 rounded-full" />
-                  <div className="w-24 h-9 bg-foreground/10 rounded-full" />
+                  <div className="w-8 h-8 bg-secondary rounded-full" />
+                  <div className="w-24 h-9 bg-secondary rounded-full" />
                 </div>
               ) : user ? (
                 <>
@@ -110,7 +112,7 @@ export default function Navbar() {
                           className={`flex items-center gap-2 px-3 py-2 rounded-2xl text-sm font-medium transition-colors duration-200 ${
                             pathname === "/admin/dashboard"
                               ? "text-ios-blue bg-ios-blue/5"
-                              : "text-foreground/70 hover:text-foreground hover:bg-foreground/5"
+                              : "text-muted-foreground hover:text-foreground hover:bg-secondary"
                           }`}
                         >
                           <LayoutDashboard size={16} />
@@ -121,7 +123,7 @@ export default function Navbar() {
                           className={`flex items-center gap-2 px-3 py-2 rounded-2xl text-sm font-medium transition-colors duration-200 ${
                             pathname === "/admin/sessions"
                               ? "text-ios-blue bg-ios-blue/5"
-                              : "text-foreground/70 hover:text-foreground hover:bg-foreground/5"
+                              : "text-muted-foreground hover:text-foreground hover:bg-secondary"
                           }`}
                         >
                           <ShieldCheck size={16} />
@@ -135,7 +137,7 @@ export default function Navbar() {
                           className={`flex items-center gap-2 px-3 py-2 rounded-2xl text-sm font-medium transition-colors duration-200 ${
                             pathname === "/dashboard"
                               ? "text-ios-blue bg-ios-blue/5"
-                              : "text-foreground/70 hover:text-foreground hover:bg-foreground/5"
+                              : "text-muted-foreground hover:text-foreground hover:bg-secondary"
                           }`}
                         >
                           <LayoutDashboard size={16} />
@@ -146,7 +148,7 @@ export default function Navbar() {
                           className={`flex items-center gap-2 px-3 py-2 rounded-2xl text-sm font-medium transition-colors duration-200 ${
                             pathname === "/my-sessions"
                               ? "text-ios-blue bg-ios-blue/5"
-                              : "text-foreground/70 hover:text-foreground hover:bg-foreground/5"
+                              : "text-muted-foreground hover:text-foreground hover:bg-secondary"
                           }`}
                         >
                           <CalendarDays size={16} />
@@ -157,7 +159,7 @@ export default function Navbar() {
                           className={`flex items-center gap-2 px-3 py-2 rounded-2xl text-sm font-medium transition-colors duration-200 ${
                             pathname === "/billing"
                               ? "text-ios-blue bg-ios-blue/5"
-                              : "text-foreground/70 hover:text-foreground hover:bg-foreground/5"
+                              : "text-muted-foreground hover:text-foreground hover:bg-secondary"
                           }`}
                         >
                           <CreditCard size={16} />
@@ -171,7 +173,7 @@ export default function Navbar() {
                   <div ref={userMenuRef} className="relative">
                   <button
                     onClick={() => setIsUserMenuOpen((v) => !v)}
-                    className="flex items-center gap-2 px-3 py-2 rounded-2xl hover:bg-foreground/5 transition-colors duration-200 group"
+                    className="flex items-center gap-2 px-3 py-2 rounded-2xl hover:bg-secondary transition-colors duration-200 group"
                   >
                     {/* Avatar circle */}
                     <div className="w-8 h-8 rounded-full bg-gradient-to-br from-ios-blue to-purple-500 flex items-center justify-center shadow-sm">
@@ -179,12 +181,12 @@ export default function Navbar() {
                         {displayName[0]}
                       </span>
                     </div>
-                    <span className="text-sm font-medium text-foreground/80 group-hover:text-foreground transition-colors max-w-[100px] truncate">
+                    <span className="text-sm font-medium text-foreground group-hover:text-foreground transition-colors max-w-[100px] truncate">
                       {displayName}
                     </span>
                     <ChevronDown
                       size={15}
-                      className={`text-foreground/50 transition-transform duration-200 ${
+                      className={`text-muted-foreground transition-transform duration-200 ${
                         isUserMenuOpen ? "rotate-180" : ""
                       }`}
                     />
@@ -194,8 +196,8 @@ export default function Navbar() {
                   {isUserMenuOpen && (
                     <div className="absolute right-0 top-full mt-2 w-52 card-ios ios-shadow-lg py-2 animate-scale-in origin-top-right">
                       {/* Header */}
-                      <div className="px-4 py-2 border-b border-foreground/5 mb-1">
-                        <p className="text-xs text-foreground/40 uppercase tracking-wider font-medium">
+                      <div className="px-4 py-2 border-b border-border mb-1">
+                        <p className="text-xs text-muted-foreground uppercase tracking-wider font-medium">
                           Account
                         </p>
                         <p className="text-sm font-semibold text-foreground truncate mt-0.5">
@@ -210,7 +212,7 @@ export default function Navbar() {
                           href={item.href}
                           onClick={() => setIsUserMenuOpen(false)}
                           className={`flex items-center gap-3 px-4 py-2.5 text-sm font-medium transition-colors duration-150 hover:bg-ios-blue/5 hover:text-ios-blue ${
-                            pathname === item.href ? "text-ios-blue bg-ios-blue/5" : "text-foreground/70"
+                            pathname === item.href ? "text-ios-blue bg-ios-blue/5" : "text-muted-foreground"
                           }`}
                         >
                           <item.icon size={16} className="shrink-0" />
@@ -219,13 +221,13 @@ export default function Navbar() {
                       ))}
 
                       {/* Divider + sign out */}
-                      <div className="border-t border-foreground/5 mt-1 pt-1">
+                      <div className="border-t border-border mt-1 pt-1">
                         <button
                           onClick={() => {
                             logout();
                             setIsUserMenuOpen(false);
                           }}
-                          className="flex items-center gap-3 px-4 py-2.5 text-sm font-medium text-red-500 hover:bg-red-50 dark:hover:bg-red-900/20 transition-colors duration-150 w-full text-left"
+                          className="flex items-center gap-3 px-4 py-2.5 text-sm font-medium text-destructive hover:bg-destructive/10 transition-colors duration-150 w-full text-left"
                         >
                           <LogOut size={16} className="shrink-0" />
                           Sign out
@@ -243,7 +245,7 @@ export default function Navbar() {
                       <Link
                         key={item.name}
                         href={item.href}
-                        className="text-sm font-medium text-foreground/80 hover:text-ios-blue transition-colors duration-300"
+                        className="text-sm font-medium text-foreground hover:text-ios-blue transition-colors duration-300"
                       >
                         {item.name}
                       </Link>
@@ -259,18 +261,24 @@ export default function Navbar() {
             </div>
 
             {/* Mobile hamburger */}
-            <button
-              className="md:hidden p-2 rounded-full hover:bg-ios-gray-100 dark:hover:bg-ios-gray-800 transition-colors"
-              onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
-            >
-              {isMobileMenuOpen ? <X size={24} /> : <Menu size={24} />}
-            </button>
+            <div className="md:hidden flex items-center gap-2">
+              <ThemeToggle />
+              <button
+                className="p-2 rounded-full hover:bg-secondary transition-colors"
+                onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
+              >
+                {isMobileMenuOpen ? <X size={24} /> : <Menu size={24} />}
+              </button>
+            </div>
           </div>
 
           {/* Mobile drawer */}
           {isMobileMenuOpen && (
-            <div ref={mobileMenuRef} className="md:hidden mt-4 pb-4 animate-slide-down bg-white dark:bg-ios-gray-900 rounded-2xl shadow-lg ios-shadow relative z-50">
+            <div ref={mobileMenuRef} className="md:hidden mt-4 pb-4 animate-slide-down bg-card rounded-2xl shadow-lg ios-shadow relative z-50 border border-border">
               <div className="flex flex-col space-y-1 p-2">
+                <div className="px-3 py-2 border-b border-border mb-2 flex justify-center">
+                  <ThemeToggle />
+                </div>
                 {user ? (
                   <>
                     {/* User navigation links */}
@@ -282,7 +290,7 @@ export default function Navbar() {
                           className={`flex items-center gap-3 px-3 py-3 rounded-xl text-sm font-medium transition-colors duration-150 ${
                             pathname === "/admin/dashboard"
                               ? "text-ios-blue bg-ios-blue/5"
-                              : "text-foreground/70 hover:bg-foreground/5 hover:text-foreground"
+                              : "text-muted-foreground hover:bg-secondary hover:text-foreground"
                           }`}
                         >
                           <LayoutDashboard size={18} />
@@ -294,7 +302,7 @@ export default function Navbar() {
                           className={`flex items-center gap-3 px-3 py-3 rounded-xl text-sm font-medium transition-colors duration-150 ${
                             pathname === "/admin/sessions"
                               ? "text-ios-blue bg-ios-blue/5"
-                              : "text-foreground/70 hover:bg-foreground/5 hover:text-foreground"
+                              : "text-muted-foreground hover:bg-secondary hover:text-foreground"
                           }`}
                         >
                           <ShieldCheck size={18} />
@@ -309,7 +317,7 @@ export default function Navbar() {
                           className={`flex items-center gap-3 px-3 py-3 rounded-xl text-sm font-medium transition-colors duration-150 ${
                             pathname === "/dashboard"
                               ? "text-ios-blue bg-ios-blue/5"
-                              : "text-foreground/70 hover:bg-foreground/5 hover:text-foreground"
+                              : "text-muted-foreground hover:bg-secondary hover:text-foreground"
                           }`}
                         >
                           <LayoutDashboard size={18} />
@@ -321,7 +329,7 @@ export default function Navbar() {
                           className={`flex items-center gap-3 px-3 py-3 rounded-xl text-sm font-medium transition-colors duration-150 ${
                             pathname === "/my-sessions"
                               ? "text-ios-blue bg-ios-blue/5"
-                              : "text-foreground/70 hover:bg-foreground/5 hover:text-foreground"
+                              : "text-muted-foreground hover:bg-secondary hover:text-foreground"
                           }`}
                         >
                           <CalendarDays size={18} />
@@ -333,7 +341,7 @@ export default function Navbar() {
                           className={`flex items-center gap-3 px-3 py-3 rounded-xl text-sm font-medium transition-colors duration-150 ${
                             pathname === "/billing"
                               ? "text-ios-blue bg-ios-blue/5"
-                              : "text-foreground/70 hover:bg-foreground/5 hover:text-foreground"
+                              : "text-muted-foreground hover:bg-secondary hover:text-foreground"
                           }`}
                         >
                           <CreditCard size={18} />
@@ -343,13 +351,13 @@ export default function Navbar() {
                     )}
 
                     {/* User header */}
-                    <div className="flex items-center gap-3 px-2 py-3 mb-2 border-b border-foreground/10 mt-2">
+                    <div className="flex items-center gap-3 px-2 py-3 mb-2 border-b border-border mt-2">
                       <div className="w-9 h-9 rounded-full bg-gradient-to-br from-ios-blue to-purple-500 flex items-center justify-center shadow-sm">
                         <span className="text-sm font-bold text-white uppercase">{displayName[0]}</span>
                       </div>
                       <div>
                         <p className="text-sm font-semibold text-foreground">{displayName}</p>
-                        <p className="text-xs text-foreground/50 truncate max-w-[180px]">{user.email}</p>
+                        <p className="text-xs text-muted-foreground truncate max-w-[180px]">{user.email}</p>
                       </div>
                     </div>
 
@@ -361,7 +369,7 @@ export default function Navbar() {
                         className={`flex items-center gap-3 px-3 py-3 rounded-xl text-sm font-medium transition-colors duration-150 ${
                           pathname === item.href
                             ? "text-ios-blue bg-ios-blue/5"
-                            : "text-foreground/70 hover:bg-foreground/5 hover:text-foreground"
+                            : "text-muted-foreground hover:bg-secondary hover:text-foreground"
                         }`}
                       >
                         <item.icon size={18} />
@@ -374,7 +382,7 @@ export default function Navbar() {
                         logout();
                         setIsMobileMenuOpen(false);
                       }}
-                      className="flex items-center gap-3 px-3 py-3 rounded-xl text-sm font-medium text-red-500 hover:bg-red-50 dark:hover:bg-red-900/20 transition-colors duration-150 w-full text-left mt-1"
+                      className="flex items-center gap-3 px-3 py-3 rounded-xl text-sm font-medium text-destructive hover:bg-destructive/10 transition-colors duration-150 w-full text-left mt-1"
                     >
                       <LogOut size={18} />
                       Sign out
@@ -387,7 +395,7 @@ export default function Navbar() {
                         <Link
                           key={item.name}
                           href={item.href}
-                          className="px-3 py-3 text-sm font-medium text-foreground/80 hover:text-ios-blue transition-colors duration-300 rounded-xl hover:bg-foreground/5"
+                          className="px-3 py-3 text-sm font-medium text-foreground hover:text-ios-blue transition-colors duration-300 rounded-xl hover:bg-secondary"
                           onClick={() => setIsMobileMenuOpen(false)}
                         >
                           {item.name}

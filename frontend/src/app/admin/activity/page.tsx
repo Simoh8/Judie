@@ -3,8 +3,7 @@
 import { useState, useEffect, useCallback } from "react";
 import { useAuth } from "@/contexts/AuthContext";
 import ProtectedRoute from "@/components/ProtectedRoute";
-import Navbar from "@/components/Navbar";
-import Footer from "@/components/Footer";
+import AdminLayout from "@/components/admin/AdminLayout";
 import ActivityDetailsModal, { ActivityLog } from "@/components/ActivityDetailsModal";
 import { Activity, Users, Calendar, Clock, Filter, Search, Eye, TrendingUp, AlertCircle } from "lucide-react";
 
@@ -114,13 +113,11 @@ export default function AdminActivityPage() {
 
   return (
     <ProtectedRoute>
-      <div className="min-h-screen bg-gray-50 dark:bg-ios-gray-900">
-        <Navbar />
-        <div className="max-w-7xl mx-auto px-6 py-8 pt-24">
-          <div className="mb-8">
-            <h1 className="text-3xl font-bold text-foreground">Activity Monitoring</h1>
-            <p className="text-foreground/60 mt-2">Track all user activities and subscription usage across the platform</p>
-          </div>
+      <AdminLayout activeItem="activity">
+        <div className="mb-8">
+          <h1 className="text-2xl sm:text-3xl font-bold text-foreground">Activity Monitoring</h1>
+          <p className="text-muted-foreground mt-1 text-sm">Track all user activities and subscription usage across the platform</p>
+        </div>
 
           {/* Error Message */}
           {error && (
@@ -309,9 +306,7 @@ export default function AdminActivityPage() {
           isOpen={!!showActivityModal}
           onClose={() => setShowActivityModal(null)}
         />
-
-        <Footer />
-      </div>
+      </AdminLayout>
     </ProtectedRoute>
   );
 }

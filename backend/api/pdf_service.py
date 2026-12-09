@@ -83,7 +83,7 @@ class PDFInvoiceService:
                 [Paragraph("<b>Flown</b>", bold_style),
                  Paragraph("Actually Doing", normal_style)],
                 [Paragraph("", normal_style),
-                 Paragraph("support@actuallydoing.com", normal_style)],
+                 Paragraph("actuallydoing@gmail.com", normal_style)],
                 [Paragraph("", normal_style),
                  Paragraph(f"Generated: {timezone.now().strftime('%B %d, %Y')}", normal_style)]
             ]

@@ -2,8 +2,6 @@
 
 import { useState, useEffect, useCallback } from "react";
 import { Check, Crown, Zap, Building2, ArrowRight, CreditCard, Loader2, AlertCircle } from "lucide-react";
-import Navbar from "@/components/Navbar";
-import Footer from "@/components/Footer";
 import CurrencySelector from "@/components/CurrencySelector";
 import { useAuth } from "@/contexts/AuthContext";
 import AuthModal from "@/components/AuthModal";
@@ -217,10 +215,8 @@ export default function PricingPage() {
   };
 
   return (
-    <div className="min-h-screen bg-white dark:bg-ios-gray-950">
-      <Navbar />
-      
-      <main className="pt-24 pb-16 px-6">
+    <div className="min-h-screen bg-background">
+      <main className="pb-16 px-6">
         <div className="max-w-7xl mx-auto">
           {/* Expired Subscription Notice Banner */}
           {typeof window !== "undefined" && window.location.search.includes('expired=true') && (
@@ -243,7 +239,7 @@ export default function PricingPage() {
               </h1>
               <CurrencySelector onCurrencyChange={handleCurrencyChange} />
             </div>
-            <p className="text-xl text-foreground/60 max-w-2xl mx-auto">
+            <p className="text-xl text-muted-foreground max-w-2xl mx-auto">
               Choose the plan that fits your focus goals. Prices displayed in {selectedCurrency}.
             </p>
           </div>
@@ -254,7 +250,7 @@ export default function PricingPage() {
               <Loader2 className="animate-spin text-ios-blue" size={40} />
             </div>
           ) : packages.length === 0 ? (
-            <div className="text-center py-20 text-foreground/60">
+            <div className="text-center py-20 text-muted-foreground">
               No packages available at the moment. Please check back later.
             </div>
           ) : (
@@ -279,16 +275,16 @@ export default function PricingPage() {
                     <h3 className="text-2xl font-bold text-foreground mb-2">
                       {pkg.name}
                     </h3>
-                    <p className="text-foreground/60 mb-6">{pkg.description}</p>
+                    <p className="text-muted-foreground mb-6">{pkg.description}</p>
                     <div className="mb-6">
                       <span className="text-4xl font-bold text-foreground">
                         {formatPrice(pkg.price)}
                       </span>
-                      <span className="text-foreground/60">
+                      <span className="text-muted-foreground">
                         /{formatDuration(pkg.duration)}
                       </span>
                       {selectedCurrency !== 'USD' && (
-                        <div className="text-xs text-foreground/60 mt-1">
+                        <div className="text-xs text-muted-foreground mt-1">
                           ${pkg.price} USD
                         </div>
                       )}
@@ -297,20 +293,20 @@ export default function PricingPage() {
                     <ul className="space-y-3 mb-8">
                       <li className="flex items-start gap-3">
                         <Check size={20} className="text-green-500 flex-shrink-0 mt-0.5" />
-                        <span className="text-foreground/80">{pkg.maxSessions} sessions per {pkg.duration}</span>
+                        <span className="text-foreground">{pkg.maxSessions} sessions per {pkg.duration}</span>
                       </li>
                       <li className="flex items-start gap-3">
                         <Check size={20} className="text-green-500 flex-shrink-0 mt-0.5" />
-                        <span className="text-foreground/80">{pkg.maxLeadRequests} lead requests per {pkg.duration}</span>
+                        <span className="text-foreground">{pkg.maxLeadRequests} lead requests per {pkg.duration}</span>
                       </li>
                       <li className="flex items-start gap-3">
                         <Check size={20} className="text-green-500 flex-shrink-0 mt-0.5" />
-                        <span className="text-foreground/80">Max {pkg.maxSessionDuration} min session duration</span>
+                        <span className="text-foreground">Max {pkg.maxSessionDuration} min session duration</span>
                       </li>
                       {pkg.allowedSessionTypes.length > 0 && (
                         <li className="flex items-start gap-3">
                           <Check size={20} className="text-green-500 flex-shrink-0 mt-0.5" />
-                          <span className="text-foreground/80">
+                          <span className="text-foreground">
                             Session types: {pkg.allowedSessionTypes.join(', ')}
                           </span>
                         </li>
@@ -318,7 +314,7 @@ export default function PricingPage() {
                       {pkg.supportedRegions.length > 0 && (
                         <li className="flex items-start gap-3">
                           <Check size={20} className="text-green-500 flex-shrink-0 mt-0.5" />
-                          <span className="text-foreground/80">
+                          <span className="text-foreground">
                             Available in: {pkg.supportedRegions.join(', ')}
                           </span>
                         </li>
@@ -354,17 +350,17 @@ export default function PricingPage() {
 
           {/* Payment Info */}
           <div className="max-w-3xl mx-auto mb-20">
-            <div className="card-ios ios-shadow-lg p-8 bg-gradient-to-br from-ios-blue/5 to-purple-500/5">
+            <div className="card-ios ios-shadow-lg p-8 bg-gradient-to-br from-primary/5 to-purple-500/5">
               <div className="flex items-center gap-4 mb-4">
                 <div className="p-3 bg-green-100 dark:bg-green-900 rounded-xl">
                   <CreditCard className="text-green-600 dark:text-green-300" size={24} />
                 </div>
                 <div>
                   <h3 className="text-xl font-semibold text-foreground">Secure Payment</h3>
-                  <p className="text-foreground/60">Powered by Paystack</p>
+                  <p className="text-muted-foreground">Powered by Paystack</p>
                 </div>
               </div>
-              <p className="text-foreground/70">
+              <p className="text-muted-foreground">
                 We use Paystack to process payments securely. Paystack accepts all major credit cards and 
                 supports payments from multiple countries. Your payment information is encrypted and secure.
               </p>
@@ -381,7 +377,7 @@ export default function PricingPage() {
                 <h3 className="text-lg font-semibold text-foreground mb-2">
                   Can I change packages anytime?
                 </h3>
-                <p className="text-foreground/60">
+                <p className="text-muted-foreground">
                   Yes, you can upgrade or downgrade your package at any time. Changes take effect immediately, 
                   and we&apos;ll handle the billing accordingly.
                 </p>
@@ -390,7 +386,7 @@ export default function PricingPage() {
                 <h3 className="text-lg font-semibold text-foreground mb-2">
                   What payment methods do you accept?
                 </h3>
-                <p className="text-foreground/60">
+                <p className="text-muted-foreground">
                   We accept all major credit cards (Visa, MasterCard, American Express) through Paystack. 
                   Paystack also supports mobile money and bank transfers in supported regions.
                 </p>
@@ -399,7 +395,7 @@ export default function PricingPage() {
                 <h3 className="text-lg font-semibold text-foreground mb-2">
                   Is there a free trial?
                 </h3>
-                <p className="text-foreground/60">
+                <p className="text-muted-foreground">
                   Some packages may include a trial period. Check the specific package details for more information 
                   about trial availability and duration.
                 </p>
@@ -408,7 +404,7 @@ export default function PricingPage() {
                 <h3 className="text-lg font-semibold text-foreground mb-2">
                   Do you offer refunds?
                 </h3>
-                <p className="text-foreground/60">
+                <p className="text-muted-foreground">
                   Refund policies vary by package. Please contact our support team for assistance with any 
                   refund requests.
                 </p>
@@ -417,11 +413,11 @@ export default function PricingPage() {
           </div>
 
           {/* CTA Section */}
-          <div className="text-center card-ios ios-shadow-lg p-12 bg-gradient-to-br from-ios-blue/5 to-purple-500/5">
+          <div className="text-center card-ios ios-shadow-lg p-12 bg-gradient-to-br from-primary/5 to-purple-500/5">
             <h2 className="text-3xl font-bold text-foreground mb-4">
               Not Sure Which Package to Choose?
             </h2>
-            <p className="text-foreground/60 mb-8 max-w-xl mx-auto">
+            <p className="text-muted-foreground mb-8 max-w-xl mx-auto">
               Our team can help you find the perfect package for your needs. Get in touch for personalized recommendations.
             </p>
             <a
@@ -435,7 +431,6 @@ export default function PricingPage() {
       </main>
 
       <AuthModal isOpen={isAuthModalOpen} onClose={() => setIsAuthModalOpen(false)} />
-      <Footer />
     </div>
   );
 }

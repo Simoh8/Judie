@@ -1,8 +1,6 @@
 "use client";
 
 import { MapPin, DollarSign, Clock, Heart, Rocket, Users, Target, Zap } from "lucide-react";
-import Navbar from "@/components/Navbar";
-import Footer from "@/components/Footer";
 
 export default function CareersPage() {
   const currentDate = new Date().toLocaleDateString('en-US', {
@@ -98,20 +96,18 @@ export default function CareersPage() {
   ];
 
   return (
-    <div className="min-h-screen bg-white dark:bg-ios-gray-950">
-      <Navbar />
-      
-      <main className="pt-24 pb-16 px-6">
+    <div className="min-h-screen bg-background">
+      <main className="pb-16 px-6">
         <div className="max-w-7xl mx-auto">
           {/* Hero Section */}
           <div className="text-center mb-16">
             <h1 className="text-5xl md:text-6xl font-bold text-foreground mb-6">
               Careers at Actually Doing
             </h1>
-            <p className="text-xl text-foreground/60 max-w-2xl mx-auto">
+            <p className="text-xl text-muted-foreground max-w-2xl mx-auto">
               Join us in our mission to help millions of people achieve deep focus and meaningful work.
             </p>
-            <p className="text-sm text-foreground/40 mt-4">
+            <p className="text-sm text-muted-foreground mt-4">
               Last updated: {currentDate}
             </p>
           </div>
@@ -120,8 +116,8 @@ export default function CareersPage() {
           <div className="grid md:grid-cols-3 gap-8 mb-20">
             {values.map((value, index) => (
               <div key={index} className="card-ios ios-shadow-lg p-8 text-center">
-                <div className="w-16 h-16 rounded-full bg-ios-blue/10 flex items-center justify-center mx-auto mb-6">
-                  <value.icon size={32} className="text-ios-blue" />
+                <div className="w-16 h-16 rounded-full bg-primary/10 flex items-center justify-center mx-auto mb-6">
+                  <value.icon size={32} className="text-primary" />
                 </div>
                 <h3 className="text-xl font-semibold text-foreground mb-3">
                   {value.title}
@@ -213,8 +209,6 @@ export default function CareersPage() {
           </div>
         </div>
       </main>
-
-      <Footer />
     </div>
   );
 }

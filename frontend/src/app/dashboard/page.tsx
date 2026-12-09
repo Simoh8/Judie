@@ -7,7 +7,6 @@ import { useUserStore } from "@/stores/userStore";
 import { Session } from "@/lib/types";
 import { api } from "@/lib/api";
 import ProtectedRoute from "@/components/ProtectedRoute";
-import Navbar from "@/components/Navbar";
 import SessionCard from "@/components/SessionCard";
 import ReviewModal from "@/components/ReviewModal";
 import { Clock, Users, Calendar, TrendingUp } from "lucide-react";
@@ -218,15 +217,14 @@ export default function Dashboard() {
 
   return (
     <ProtectedRoute>
-      <div className="min-h-screen bg-gray-50 dark:bg-ios-gray-900/50">
-        <Navbar />
-        <main className="pt-24 px-6 pb-12">
+      <div className="min-h-screen bg-background-secondary">
+        <main className="pt-8 px-6 pb-12">
           <div className="max-w-7xl mx-auto">
             <div className="mb-8 animate-slide-up">
               <h1 className="text-4xl font-bold mb-2 text-foreground">
                 Welcome back, {user?.firstName || user?.email?.split('@')[0]}!
               </h1>
-              <p className="text-foreground/70">Ready to get into flow?</p>
+              <p className="text-muted-foreground">Ready to get into flow?</p>
             </div>
 
             <div className="grid md:grid-cols-4 gap-6 mb-8">
@@ -235,7 +233,7 @@ export default function Dashboard() {
                   <div className="bg-blue-100 dark:bg-blue-900/30 p-2 rounded-lg">
                     <Clock size={20} className="text-ios-blue" />
                   </div>
-                  <span className="text-sm text-foreground/60">Focus Hours</span>
+                  <span className="text-sm text-muted-foreground">Focus Hours</span>
                 </div>
                 <p className="text-2xl font-bold text-foreground">{user?.focusHours || 0}</p>
               </div>

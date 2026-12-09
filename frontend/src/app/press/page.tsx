@@ -1,8 +1,6 @@
 "use client";
 
 import { Download, Mail, ExternalLink, FileText, TrendingUp, Award, Globe, Users } from "lucide-react";
-import Navbar from "@/components/Navbar";
-import Footer from "@/components/Footer";
 
 export default function PressPage() {
   const currentDate = new Date().toLocaleDateString('en-US', {
@@ -86,20 +84,18 @@ export default function PressPage() {
   ];
 
   return (
-    <div className="min-h-screen bg-white dark:bg-ios-gray-950">
-      <Navbar />
-      
-      <main className="pt-24 pb-16 px-6">
+    <div className="min-h-screen bg-background">
+      <main className="pb-16 px-6">
         <div className="max-w-7xl mx-auto">
           {/* Hero Section */}
           <div className="text-center mb-16">
             <h1 className="text-5xl md:text-6xl font-bold text-foreground mb-6">
               Press & Media
             </h1>
-            <p className="text-xl text-foreground/60 max-w-2xl mx-auto">
+            <p className="text-xl text-muted-foreground max-w-2xl mx-auto">
               Latest news, resources, and information about Actually Doing for journalists and media professionals.
             </p>
-            <p className="text-sm text-foreground/40 mt-4">
+            <p className="text-sm text-muted-foreground mt-4">
               Last updated: {currentDate}
             </p>
           </div>
@@ -108,11 +104,11 @@ export default function PressPage() {
           <div className="grid md:grid-cols-4 gap-8 mb-20">
             {companyFacts.map((fact, index) => (
               <div key={index} className="card-ios ios-shadow-lg p-8 text-center">
-                <div className="w-14 h-14 rounded-full bg-ios-blue/10 flex items-center justify-center mx-auto mb-4">
-                  <fact.icon size={28} className="text-ios-blue" />
+                <div className="w-14 h-14 rounded-full bg-primary/10 flex items-center justify-center mx-auto mb-4">
+                  <fact.icon size={28} className="text-primary" />
                 </div>
                 <div className="text-3xl font-bold text-foreground mb-2">{fact.value}</div>
-                <div className="text-foreground/60">{fact.label}</div>
+                <div className="text-muted-foreground">{fact.label}</div>
               </div>
             ))}
           </div>
@@ -127,12 +123,12 @@ export default function PressPage() {
                 <div key={index} className="card-ios ios-shadow-lg p-6">
                   <div className="flex items-start justify-between mb-4">
                     <div className="flex items-center gap-3">
-                      <div className="w-12 h-12 rounded-lg bg-ios-blue/10 flex items-center justify-center">
-                        <FileText size={24} className="text-ios-blue" />
+                      <div className="w-12 h-12 rounded-lg bg-primary/10 flex items-center justify-center">
+                        <FileText size={24} className="text-primary" />
                       </div>
                       <div>
                         <h3 className="font-semibold text-foreground">{item.title}</h3>
-                        <p className="text-sm text-foreground/60">{item.size} • {item.format}</p>
+                        <p className="text-sm text-muted-foreground">{item.size} • {item.format}</p>
                       </div>
                     </div>
                     <button className="p-2 rounded-lg hover:bg-ios-gray-100 dark:hover:bg-ios-gray-800 transition-colors">
@@ -200,8 +196,6 @@ export default function PressPage() {
           </div>
         </div>
       </main>
-
-      <Footer />
     </div>
   );
 }

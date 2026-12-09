@@ -3,8 +3,7 @@
 import { useState, useEffect, useCallback } from "react";
 import { useAuth } from "@/contexts/AuthContext";
 import ProtectedRoute from "@/components/ProtectedRoute";
-import Navbar from "@/components/Navbar";
-import Footer from "@/components/Footer";
+import AdminLayout from "@/components/admin/AdminLayout";
 import { Settings, Save, Eye, EyeOff, Plus, Trash2, Lock, Unlock, Globe, Server, Layout, Check, X, AlertCircle, FileText, RefreshCw, Upload, Image as ImageIcon } from "lucide-react";
 
 interface Setting {
@@ -369,6 +368,9 @@ export default function AdminSettingsPage() {
       if (data.success) {
         setSuccess(data.message || 'Environment variables updated successfully');
         setTimeout(() => setSuccess(null), 5000);
+        if (confirm('Environment variables saved. Restart the server now to apply the changes?')) {
+          handleRestartServer();
+        }
       } else {
         setError(data.error || 'Failed to update environment variables');
       }
@@ -377,6 +379,40 @@ export default function AdminSettingsPage() {
       setError('Failed to save environment variables');
     } finally {
       setSaving(false);
+    }
+  };
+
+  const [restarting, setRestarting] = useState(false);
+
+  const handleRestartServer = async () => {
+    try {
+      setRestarting(true);
+      setError(null);
+
+      const token = localStorage.getItem('token');
+      const headers: HeadersInit = { 'Content-Type': 'application/json' };
+      if (token) {
+        headers['Authorization'] = `Bearer ${token}`;
+      }
+
+      const response = await fetch('/api/environment-variables/restart/', {
+        method: 'POST',
+        headers,
+        body: JSON.stringify({ services: ['gunicorn'] }),
+      });
+
+      const data = await response.json();
+      if (data.success) {
+        setSuccess('Server restart scheduled — the site will be briefly unavailable.');
+        setTimeout(() => setSuccess(null), 8000);
+      } else {
+        setError(data.error || 'Failed to restart server');
+      }
+    } catch (error) {
+      console.error("Failed to restart server:", error);
+      setError('Failed to restart server');
+    } finally {
+      setRestarting(false);
     }
   };
 
@@ -438,135 +474,184 @@ export default function AdminSettingsPage() {
 
   return (
     <ProtectedRoute>
-      <div className="min-h-screen bg-gray-50 dark:bg-ios-gray-900">
-        <Navbar />
-        <div className="max-w-7xl mx-auto px-6 py-8 pt-24">
-          <div className="mb-8">
-            <h1 className="text-3xl font-bold text-foreground">System Settings</h1>
-            <p className="text-foreground/60 mt-2">Manage application configuration with encryption support</p>
-          </div>
+      <AdminLayout activeItem="settings">
+        <div className="mb-6">
+          <h1 className="text-2xl sm:text-3xl font-bold text-foreground">System Settings</h1>
+          <p className="text-muted-foreground mt-1 text-sm">Manage application configuration with encryption support</p>
+        </div>
 
-          {/* Success/Error Messages */}
-          {success && (
-            <div className="mb-6 p-4 bg-green-100 dark:bg-green-900 text-green-700 dark:text-green-300 rounded-xl flex items-center gap-2">
-              <Check size={20} />
-              {success}
+        {/* Success/Error Messages */}
+        {success && (
+          <div className="mb-4 p-3 bg-green-100 dark:bg-green-900 text-green-700 dark:text-green-300 rounded-xl flex items-center gap-2 text-sm">
+            <Check size={18} />
+            {success}
+          </div>
+        )}
+        {error && (
+          <div className="mb-4 p-3 bg-red-100 dark:bg-red-900 text-red-700 dark:text-red-300 rounded-xl flex items-center gap-2 text-sm">
+            <AlertCircle size={18} />
+            {error}
+          </div>
+        )}
+
+        {/* Configuration Sidebar + Content */}
+        <div className="flex flex-col lg:flex-row gap-4 lg:gap-6">
+          {/* Configuration Sidebar */}
+          <aside className="lg:w-56 shrink-0">
+            <div className="lg:sticky lg:top-4 space-y-3">
+              <nav className="bg-white dark:bg-ios-gray-800 rounded-2xl p-3 shadow-sm">
+                <p className="px-3 pt-1 pb-2 text-[11px] font-semibold uppercase tracking-wider text-foreground/40">
+                  Configuration
+                </p>
+
+                <button
+                  onClick={() => setViewMode('database')}
+                  className={`w-full flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm font-medium transition-colors ${
+                    viewMode === 'database'
+                      ? 'bg-blue-600 text-white'
+                      : 'text-foreground hover:bg-ios-gray-100 dark:hover:bg-ios-gray-700'
+                  }`}
+                >
+                  <Settings size={18} />
+                  Database Settings
+                </button>
+                <button
+                  onClick={() => setViewMode('environment')}
+                  className={`w-full flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm font-medium transition-colors ${
+                    viewMode === 'environment'
+                      ? 'bg-green-600 text-white'
+                      : 'text-foreground hover:bg-ios-gray-100 dark:hover:bg-ios-gray-700'
+                  }`}
+                >
+                  <FileText size={18} />
+                  Environment Variables
+                </button>
+
+                {viewMode === 'database' && (
+                  <div className="mt-2 ml-4 pl-3 border-l border-ios-gray-200 dark:border-ios-gray-700 space-y-1">
+                    <p className="px-2 pb-1 text-[11px] font-semibold uppercase tracking-wider text-foreground/40">
+                      Categories
+                    </p>
+                    {categories.map((category) => (
+                      <button
+                        key={category.id}
+                        onClick={() => setActiveCategory(category.id)}
+                        className={`w-full flex items-center gap-2 px-2 py-2 rounded-lg text-sm transition-colors ${
+                          activeCategory === category.id
+                            ? 'bg-ios-gray-100 dark:bg-ios-gray-700 text-foreground font-medium'
+                            : 'text-foreground/60 hover:text-foreground hover:bg-ios-gray-50 dark:hover:bg-ios-gray-700/50'
+                        }`}
+                      >
+                        {category.icon}
+                        {category.name}
+                      </button>
+                    ))}
+                  </div>
+                )}
+              </nav>
+
+              {/* Server card */}
+              <div className="bg-white dark:bg-ios-gray-800 rounded-2xl p-4 shadow-sm">
+                <div className="flex items-center gap-2 mb-1">
+                  <Server size={16} className="text-foreground/50" />
+                  <p className="text-sm font-semibold text-foreground">Server</p>
+                </div>
+                <p className="text-xs text-foreground/50 mb-3">
+                  Restart gunicorn to apply .env changes
+                </p>
+                <button
+                  onClick={handleRestartServer}
+                  disabled={restarting}
+                  className="w-full flex items-center justify-center gap-2 px-4 py-2.5 bg-orange-600 text-white text-sm font-medium rounded-xl hover:bg-orange-700 transition-colors disabled:opacity-50"
+                >
+                  <RefreshCw size={16} className={restarting ? 'animate-spin' : ''} />
+                  {restarting ? 'Restarting...' : 'Restart Server'}
+                </button>
+              </div>
             </div>
-          )}
-          {error && (
-            <div className="mb-6 p-4 bg-red-100 dark:bg-red-900 text-red-700 dark:text-red-300 rounded-xl flex items-center gap-2">
-              <AlertCircle size={20} />
-              {error}
-            </div>
-          )}
+          </aside>
 
-          {/* View/Category Selection */}
-          <div className="flex flex-wrap gap-2 mb-6">
-            <button
-              onClick={() => setViewMode('database')}
-              className={`flex items-center gap-2 px-4 py-3 rounded-xl font-medium transition-colors ${
-                viewMode === 'database'
-                  ? 'bg-blue-600 text-white'
-                  : 'bg-white dark:bg-ios-gray-800 text-foreground hover:bg-ios-gray-100 dark:hover:bg-ios-gray-700'
-              }`}
-            >
-              <Settings size={20} />
-              Database Settings
-            </button>
-            <button
-              onClick={() => setViewMode('environment')}
-              className={`flex items-center gap-2 px-4 py-3 rounded-xl font-medium transition-colors ${
-                viewMode === 'environment'
-                  ? 'bg-green-600 text-white'
-                  : 'bg-white dark:bg-ios-gray-800 text-foreground hover:bg-ios-gray-100 dark:hover:bg-ios-gray-700'
-              }`}
-            >
-              <FileText size={20} />
-              Environment Variables
-            </button>
-            
-            {/* Category Tabs - only show for database mode */}
-            {viewMode === 'database' && categories.map((category) => (
-              <button
-                key={category.id}
-                onClick={() => setActiveCategory(category.id)}
-                className={`flex items-center gap-2 px-4 py-3 rounded-xl font-medium transition-colors whitespace-nowrap ${
-                  activeCategory === category.id
-                    ? `bg-${category.color}-600 text-white`
-                    : 'bg-white dark:bg-ios-gray-800 text-foreground hover:bg-ios-gray-100 dark:hover:bg-ios-gray-700'
-                }`}
-              >
-                {category.icon}
-                {category.name}
-              </button>
-            ))}
-          </div>
-
-          {/* Action Buttons */}
-          <div className="flex flex-wrap gap-3 mb-6">
-            {viewMode === 'database' ? (
-              <>
-                <button
-                  onClick={() => {
-                    setNewSetting({
-                      key: '',
-                      value: '',
-                      category: activeCategory,
-                      setting_type: 'string',
-                      description: '',
-                      is_encrypted: false,
-                      is_public: false,
-                    });
-                    setShowAddModal(true);
-                  }}
-                  className="flex items-center gap-2 px-4 py-2 bg-blue-600 text-white rounded-xl hover:bg-blue-700 transition-colors"
-                >
-                  <Plus size={20} />
-                  Add New Setting
-                </button>
-                <button
-                  onClick={handleBulkSave}
-                  disabled={saving}
-                  className="flex items-center gap-2 px-4 py-2 bg-green-600 text-white rounded-xl hover:bg-green-700 transition-colors disabled:opacity-50"
-                >
-                  <Save size={20} />
-                  {saving ? 'Saving...' : 'Save All Changes'}
-                </button>
-              </>
-            ) : (
-              <>
-                <button
-                  onClick={handleAddEnvVar}
-                  className="flex items-center gap-2 px-4 py-2 bg-blue-600 text-white rounded-xl hover:bg-blue-700 transition-colors"
-                >
-                  <Plus size={20} />
-                  Add Variable
-                </button>
-                <button
-                  onClick={handleAddComment}
-                  className="flex items-center gap-2 px-4 py-2 bg-purple-600 text-white rounded-xl hover:bg-purple-700 transition-colors"
-                >
-                  <Plus size={20} />
-                  Add Comment
-                </button>
-                <button
-                  onClick={handleSaveEnvVars}
-                  disabled={saving}
-                  className="flex items-center gap-2 px-4 py-2 bg-green-600 text-white rounded-xl hover:bg-green-700 transition-colors disabled:opacity-50"
-                >
-                  <Save size={20} />
-                  {saving ? 'Saving...' : 'Save Environment Variables'}
-                </button>
-                <button
-                  onClick={loadEnvironmentVariables}
-                  className="flex items-center gap-2 px-4 py-2 bg-gray-600 text-white rounded-xl hover:bg-gray-700 transition-colors"
-                >
-                  <RefreshCw size={20} />
-                  Reload
-                </button>
-              </>
-            )}
-          </div>
+            {/* Main Content */}
+            <div className="flex-1 min-w-0">
+              {/* Section header + actions */}
+              <div className="flex flex-wrap items-start justify-between gap-3 mb-6">
+                <div>
+                  <h2 className="text-xl font-bold text-foreground">
+                    {viewMode === 'database'
+                      ? categories.find(c => c.id === activeCategory)?.name || 'Database Settings'
+                      : 'Environment Variables'}
+                  </h2>
+                  <p className="text-sm text-muted-foreground mt-1">
+                    {viewMode === 'database'
+                      ? 'Application settings stored in the database'
+                      : 'Variables stored in the backend .env file'}
+                  </p>
+                </div>
+                <div className="flex flex-wrap gap-2">
+                  {viewMode === 'database' ? (
+                    <>
+                      <button
+                        onClick={() => {
+                          setNewSetting({
+                            key: '',
+                            value: '',
+                            category: activeCategory,
+                            setting_type: 'string',
+                            description: '',
+                            is_encrypted: false,
+                            is_public: false,
+                          });
+                          setShowAddModal(true);
+                        }}
+                        className="flex items-center gap-2 px-4 py-2 bg-blue-600 text-white text-sm rounded-xl hover:bg-blue-700 transition-colors"
+                      >
+                        <Plus size={18} />
+                        Add New Setting
+                      </button>
+                      <button
+                        onClick={handleBulkSave}
+                        disabled={saving}
+                        className="flex items-center gap-2 px-4 py-2 bg-green-600 text-white text-sm rounded-xl hover:bg-green-700 transition-colors disabled:opacity-50"
+                      >
+                        <Save size={18} />
+                        {saving ? 'Saving...' : 'Save All Changes'}
+                      </button>
+                    </>
+                  ) : (
+                    <>
+                      <button
+                        onClick={handleAddEnvVar}
+                        className="flex items-center gap-2 px-4 py-2 bg-blue-600 text-white text-sm rounded-xl hover:bg-blue-700 transition-colors"
+                      >
+                        <Plus size={18} />
+                        Add Variable
+                      </button>
+                      <button
+                        onClick={handleAddComment}
+                        className="flex items-center gap-2 px-4 py-2 bg-purple-600 text-white text-sm rounded-xl hover:bg-purple-700 transition-colors"
+                      >
+                        <Plus size={18} />
+                        Add Comment
+                      </button>
+                      <button
+                        onClick={handleSaveEnvVars}
+                        disabled={saving}
+                        className="flex items-center gap-2 px-4 py-2 bg-green-600 text-white text-sm rounded-xl hover:bg-green-700 transition-colors disabled:opacity-50"
+                      >
+                        <Save size={18} />
+                        {saving ? 'Saving...' : 'Save'}
+                      </button>
+                      <button
+                        onClick={loadEnvironmentVariables}
+                        className="flex items-center gap-2 px-4 py-2 bg-ios-gray-200 dark:bg-ios-gray-700 text-foreground text-sm rounded-xl hover:bg-ios-gray-300 dark:hover:bg-ios-gray-600 transition-colors"
+                      >
+                        <RefreshCw size={18} />
+                        Reload
+                      </button>
+                    </>
+                  )}
+                </div>
+              </div>
 
           {/* Settings Grid */}
           {viewMode === 'database' ? (
@@ -792,75 +877,86 @@ export default function AdminSettingsPage() {
                 </button>
               </div>
             ) : (
-              <div className="grid gap-4">
+              <div className="space-y-3">
                 {envVars.map((envVar, index) => (
                   <div
                     key={index}
-                    className="bg-white dark:bg-ios-gray-800 rounded-2xl p-6 shadow-sm"
+                    className={`${
+                      envVar.isComment
+                        ? 'bg-green-50 dark:bg-green-900/20 border-green-200 dark:border-green-800'
+                        : 'bg-white dark:bg-ios-gray-800 border-ios-gray-200 dark:border-ios-gray-700'
+                    } border rounded-2xl p-5 shadow-sm transition-all hover:shadow-md`}
                   >
                     {envVar.isComment ? (
-                      <div className="flex items-center gap-2">
-                        <span className="text-green-600 font-mono">#</span>
+                      <div className="flex items-center gap-3">
+                        <div className="p-2 bg-green-100 dark:bg-green-900 rounded-lg">
+                          <span className="text-green-600 dark:text-green-300 font-mono text-sm">#</span>
+                        </div>
                         <input
                           type="text"
                           value={envVar.comment || ''}
                           onChange={(e) => handleUpdateEnvVar(index, { comment: e.target.value })}
-                          className="flex-1 px-4 py-2 border border-ios-gray-300 dark:border-ios-gray-600 rounded-xl bg-ios-gray-50 dark:bg-ios-gray-700 text-foreground font-mono"
-                          placeholder="Comment"
+                          className="flex-1 px-4 py-2.5 border border-green-200 dark:border-green-800 rounded-xl bg-white dark:bg-ios-gray-700 text-foreground font-mono text-sm focus:outline-none focus:ring-2 focus:ring-green-500"
+                          placeholder="Add a comment..."
                         />
                         <button
                           onClick={() => handleDeleteEnvVar(index)}
-                          className="p-2 bg-red-100 dark:bg-red-900 text-red-600 dark:text-red-300 rounded-lg hover:bg-red-200 dark:hover:bg-red-800 transition-colors"
-                          title="Delete"
+                          className="p-2 text-foreground/40 hover:text-red-600 hover:bg-red-50 dark:hover:bg-red-900/20 rounded-lg transition-colors"
+                          title="Delete comment"
                         >
                           <Trash2 size={18} />
                         </button>
                       </div>
                     ) : (
                       <div className="space-y-4">
-                        <div className="flex items-start justify-between">
-                          <div className="flex-1 grid grid-cols-1 md:grid-cols-2 gap-4">
+                        <div className="flex items-start justify-between gap-4">
+                          <div className="flex-1 space-y-3">
                             <div>
-                              <label className="block text-sm font-medium text-foreground mb-2">Key</label>
-                              <input
-                                type="text"
-                                value={envVar.key}
-                                onChange={(e) => handleUpdateEnvVar(index, { key: e.target.value })}
-                                className="w-full px-4 py-2 border border-ios-gray-300 dark:border-ios-gray-600 rounded-xl bg-white dark:bg-ios-gray-700 text-foreground font-mono"
-                                placeholder="VARIABLE_NAME"
-                              />
+                              <label className="block text-xs font-semibold text-foreground/50 uppercase tracking-wider mb-1.5">Variable Key</label>
+                              <div className="relative">
+                                <div className="absolute left-3 top-1/2 -translate-y-1/2 text-foreground/40">
+                                  <span className="font-mono text-sm">$</span>
+                                </div>
+                                <input
+                                  type="text"
+                                  value={envVar.key}
+                                  onChange={(e) => handleUpdateEnvVar(index, { key: e.target.value })}
+                                  className="w-full pl-8 pr-4 py-2.5 border border-ios-gray-200 dark:border-ios-gray-600 rounded-xl bg-ios-gray-50 dark:bg-ios-gray-800 text-foreground font-mono text-sm focus:outline-none focus:ring-2 focus:ring-blue-500"
+                                  placeholder="VARIABLE_NAME"
+                                />
+                              </div>
                             </div>
                             <div>
-                              <label className="block text-sm font-medium text-foreground mb-2">Value</label>
+                              <label className="block text-xs font-semibold text-foreground/50 uppercase tracking-wider mb-1.5">Value</label>
                               <div className="relative">
                                 <input
                                   type={showSensitive[index] ? "text" : "password"}
                                   value={envVar.value}
                                   onChange={(e) => handleUpdateEnvVar(index, { value: e.target.value })}
-                                  className="w-full px-4 py-2 border border-ios-gray-300 dark:border-ios-gray-600 rounded-xl bg-white dark:bg-ios-gray-700 text-foreground font-mono"
+                                  className="w-full px-4 py-2.5 border border-ios-gray-200 dark:border-ios-gray-600 rounded-xl bg-white dark:bg-ios-gray-700 text-foreground font-mono text-sm focus:outline-none focus:ring-2 focus:ring-blue-500 pr-10"
                                   placeholder="value"
                                 />
                                 <button
                                   type="button"
                                   onClick={() => setShowSensitive(prev => ({ ...prev, [index]: !prev[index] }))}
-                                  className="absolute right-3 top-1/2 -translate-y-1/2 text-foreground/60 hover:text-foreground"
+                                  className="absolute right-3 top-1/2 -translate-y-1/2 text-foreground/40 hover:text-foreground transition-colors"
                                 >
-                                  {showSensitive[index] ? <EyeOff size={18} /> : <Eye size={18} />}
+                                  {showSensitive[index] ? <EyeOff size={16} /> : <Eye size={16} />}
                                 </button>
                               </div>
                             </div>
                           </div>
-                          <div className="flex gap-2 ml-4">
+                          <div className="flex flex-col gap-2">
                             {envVar.isSensitive && (
-                              <span className="flex items-center gap-1 text-xs bg-red-100 dark:bg-red-900 text-red-600 dark:text-red-300 px-2 py-1 rounded-full">
+                              <span className="inline-flex items-center gap-1.5 text-xs font-medium bg-red-100 dark:bg-red-900 text-red-600 dark:text-red-300 px-2.5 py-1.5 rounded-lg">
                                 <Lock size={12} />
                                 Sensitive
                               </span>
                             )}
                             <button
                               onClick={() => handleDeleteEnvVar(index)}
-                              className="p-2 bg-red-100 dark:bg-red-900 text-red-600 dark:text-red-300 rounded-lg hover:bg-red-200 dark:hover:bg-red-800 transition-colors"
-                              title="Delete"
+                              className="p-2 text-foreground/40 hover:text-red-600 hover:bg-red-50 dark:hover:bg-red-900/20 rounded-lg transition-colors"
+                              title="Delete variable"
                             >
                               <Trash2 size={18} />
                             </button>
@@ -873,11 +969,10 @@ export default function AdminSettingsPage() {
               </div>
             )
           )}
+          </div>
         </div>
-        <Footer />
-      </div>
 
-      {/* Add Setting Modal */}
+        {/* Add Setting Modal */}
       {showAddModal && viewMode === 'database' && (
         <div className="fixed inset-0 bg-black/50 flex items-center justify-center z-50 p-4">
           <div className="bg-white dark:bg-ios-gray-800 rounded-2xl p-6 max-w-md w-full max-h-[90vh] overflow-y-auto">
@@ -1107,6 +1202,7 @@ export default function AdminSettingsPage() {
           </div>
         </div>
       )}
+      </AdminLayout>
     </ProtectedRoute>
   );
 }

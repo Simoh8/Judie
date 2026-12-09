@@ -25,8 +25,8 @@ import requests as http_requests
 from pathlib import Path
 from PIL import Image, ImageDraw, ImageFont
 from io import BytesIO
-from .models import User, Session, Booking, Review, LeadRequest, Package, Purchase, SystemSettings, PaymentMethod, UserActivity
-from .serializers import UserSerializer, SessionSerializer, BookingSerializer, BookingCreateSerializer, ReviewSerializer, ReviewCreateSerializer, LeadRequestSerializer, LeadRequestCreateSerializer, PackageSerializer, PackageCreateSerializer, PurchaseSerializer, PurchaseCreateSerializer, PurchaseReconciliationSerializer, SystemSettingsSerializer, SystemSettingsCreateSerializer, SystemSettingsUpdateSerializer, PaymentMethodSerializer, PaymentMethodCreateSerializer, UserActivitySerializer
+from .models import User, Session, Booking, Review, LeadRequest, Package, Purchase, SystemSettings, PaymentMethod, UserActivity, ContactMessage
+from .serializers import UserSerializer, SessionSerializer, BookingSerializer, BookingCreateSerializer, ReviewSerializer, ReviewCreateSerializer, LeadRequestSerializer, LeadRequestCreateSerializer, PackageSerializer, PackageCreateSerializer, PurchaseSerializer, PurchaseCreateSerializer, PurchaseReconciliationSerializer, SystemSettingsSerializer, SystemSettingsCreateSerializer, SystemSettingsUpdateSerializer, PaymentMethodSerializer, PaymentMethodCreateSerializer, UserActivitySerializer, ContactMessageSerializer
 from .zoom_service import ZoomService
 from .email_service import EmailService
 from .paystack_service import PaystackService
@@ -2259,6 +2259,92 @@ class EnvironmentVariablesView(APIView):
 
 
 @method_decorator(csrf_exempt, name='dispatch')
+class ServerRestartView(APIView):
+    """Restart backend services (gunicorn/nginx) so .env changes take effect.
+
+    The restart is scheduled on a short delay in a detached process because
+    restarting gunicorn terminates the worker serving this very request.
+    """
+    permission_classes = [permissions.IsAdminUser]
+
+    ALLOWED_SERVICES = {'gunicorn': 'judie-gunicorn', 'nginx': 'nginx'}
+
+    def get(self, request):
+        """Return current status of managed services."""
+        import subprocess
+        statuses = {}
+        for alias, unit in self.ALLOWED_SERVICES.items():
+            try:
+                result = subprocess.run(
+                    ['systemctl', 'is-active', unit],
+                    capture_output=True, text=True, timeout=5,
+                )
+                statuses[alias] = result.stdout.strip() or 'unknown'
+            except Exception:
+                statuses[alias] = 'unknown'
+        return Response({'success': True, 'services': statuses})
+
+    def post(self, request):
+        import subprocess
+        import tempfile
+
+        requested = request.data.get('services') or ['gunicorn']
+        if isinstance(requested, str):
+            requested = [requested]
+        services = [self.ALLOWED_SERVICES[s] for s in requested if s in self.ALLOWED_SERVICES]
+        if not services:
+            return Response({
+                'success': False,
+                'error': f'No valid services. Allowed: {sorted(self.ALLOWED_SERVICES)}'
+            }, status=status.HTTP_400_BAD_REQUEST)
+
+        log_path = '/tmp/judie-service-restart.log'
+        service_list = ' '.join(services)
+        script = f"""#!/bin/bash
+exec >>{log_path} 2>&1
+echo "=== Restart triggered at $(date) ==="
+sleep 2
+for svc in {service_list}; do
+  echo "Restarting $svc..."
+  if sudo -n systemctl restart "$svc" 2>/dev/null; then
+    echo "$svc restarted via sudo"
+  elif systemctl restart "$svc" 2>/dev/null; then
+    echo "$svc restarted directly"
+  elif systemctl --user restart "$svc" 2>/dev/null; then
+    echo "$svc restarted via user systemd"
+  else
+    echo "FAILED to restart $svc - grant passwordless sudo for 'systemctl restart $svc' to the gunicorn user"
+  fi
+done
+echo "=== Done at $(date) ==="
+"""
+        try:
+            with tempfile.NamedTemporaryFile('w', suffix='.sh', delete=False) as f:
+                f.write(script)
+                script_path = f.name
+            os.chmod(script_path, 0o700)
+            subprocess.Popen(
+                ['bash', script_path],
+                stdout=subprocess.DEVNULL,
+                stderr=subprocess.DEVNULL,
+                stdin=subprocess.DEVNULL,
+                start_new_session=True,
+                close_fds=True,
+            )
+        except Exception as e:
+            return Response({
+                'success': False,
+                'error': f'Failed to schedule restart: {str(e)}'
+            }, status=status.HTTP_500_INTERNAL_SERVER_ERROR)
+
+        return Response({
+            'success': True,
+            'message': f'Restart scheduled for: {", ".join(services)}. The site will be briefly unavailable.',
+            'services': services,
+        })
+
+
+@method_decorator(csrf_exempt, name='dispatch')
 class SystemSettingsViewSet(viewsets.ModelViewSet):
     """ViewSet for managing system settings with encryption support"""
     queryset = SystemSettings.objects.all()
@@ -2489,3 +2575,66 @@ class SystemSettingsViewSet(viewsets.ModelViewSet):
             return response
 
 
+
+
+@method_decorator(csrf_exempt, name='dispatch')
+class ContactMessageViewSet(viewsets.ModelViewSet):
+    """Public contact form submissions; list/update restricted to admins."""
+    queryset = ContactMessage.objects.all()
+    serializer_class = ContactMessageSerializer
+
+    def get_permissions(self):
+        if self.action == 'create':
+            return [permissions.AllowAny()]
+        return [permissions.IsAdminUser()]
+
+    def get_queryset(self):
+        queryset = ContactMessage.objects.all()
+        status_filter = self.request.query_params.get('status')
+        if status_filter:
+            queryset = queryset.filter(status=status_filter)
+        return queryset
+
+    def list(self, request, *args, **kwargs):
+        queryset = self.get_queryset()
+        serializer = self.get_serializer(queryset, many=True)
+        return Response({'success': True, 'messages': serializer.data})
+
+    def create(self, request, *args, **kwargs):
+        serializer = self.get_serializer(data=request.data)
+        serializer.is_valid(raise_exception=True)
+        self.perform_create(serializer)
+
+        # Notify admin by email (non-blocking, failures are ignored)
+        try:
+            admin_email = getattr(settings, 'ADMIN_EMAIL', 'admin@flown.com')
+            message_obj = serializer.instance
+            subject = f"New Contact Message: {message_obj.get_subject_display()} from {message_obj.name}"
+            body = f"""
+Name: {message_obj.name}
+Email: {message_obj.email}
+Subject: {message_obj.get_subject_display()}
+
+{message_obj.message}
+"""
+            import threading
+            def _send_contact_email():
+                try:
+                    send_mail(
+                        subject,
+                        body,
+                        getattr(settings, 'DEFAULT_FROM_EMAIL', 'noreply@flown.com'),
+                        [admin_email],
+                        fail_silently=True,
+                    )
+                except Exception as e:
+                    print(f"Failed to send contact email notification: {e}")
+
+            threading.Thread(target=_send_contact_email, daemon=True).start()
+        except Exception as e:
+            print(f"Failed to dispatch contact email notification thread: {e}")
+
+        return Response(
+            {'success': True, 'message': ContactMessageSerializer(serializer.instance).data},
+            status=status.HTTP_201_CREATED
+        )

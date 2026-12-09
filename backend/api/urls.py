@@ -7,7 +7,7 @@ from .views import (
     ForgotPasswordView, ResetPasswordView, VerifyResetTokenView,
     PackageViewSet, PurchaseViewSet, SystemSettingsViewSet, EnvironmentVariablesView,
     PaymentMethodViewSet, InvoiceDownloadView,
-    CurrencyView,
+    CurrencyView, ServerRestartView, ContactMessageViewSet,
 )
 
 router = DefaultRouter()
@@ -19,6 +19,7 @@ router.register(r'packages', PackageViewSet, basename='package')
 router.register(r'purchases', PurchaseViewSet, basename='purchase')
 router.register(r'payment-methods', PaymentMethodViewSet, basename='payment-method')
 router.register(r'settings', SystemSettingsViewSet, basename='settings')
+router.register(r'contact-messages', ContactMessageViewSet, basename='contact-message')
 
 urlpatterns = [
     path('auth/signup/', SignupView.as_view(), name='signup'),
@@ -36,6 +37,7 @@ urlpatterns = [
     path('purchases/<int:pk>/download_invoice/', InvoiceDownloadView.as_view(), name='purchase_download_invoice'),
     # Environment variables management
     path('environment-variables/', EnvironmentVariablesView.as_view(), name='environment_variables'),
+    path('environment-variables/restart/', ServerRestartView.as_view(), name='server_restart'),
     # Currency operations
     path('currency/', CurrencyView.as_view(), name='currency'),
     path('', include(router.urls)),

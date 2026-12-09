@@ -3,8 +3,7 @@
 import { useState, useEffect } from "react";
 import { useAuth } from "@/contexts/AuthContext";
 import ProtectedRoute from "@/components/ProtectedRoute";
-import Navbar from "@/components/Navbar";
-import Footer from "@/components/Footer";
+import AdminLayout from "@/components/admin/AdminLayout";
 import { Users, Search, Shield, Crown, Edit, Save, X, Check, AlertCircle, Mail, Calendar, Clock, Activity, Filter, Eye, BarChart3 } from "lucide-react";
 
 interface User {
@@ -202,13 +201,11 @@ export default function AdminUsersPage() {
 
   return (
     <ProtectedRoute>
-      <div className="min-h-screen bg-gray-50 dark:bg-ios-gray-900">
-        <Navbar />
-        <div className="max-w-7xl mx-auto px-6 py-8 pt-24">
-          <div className="mb-8">
-            <h1 className="text-3xl font-bold text-foreground">User Management</h1>
-            <p className="text-foreground/60 mt-2">View and manage user accounts and permissions</p>
-          </div>
+      <AdminLayout activeItem="users">
+        <div className="mb-8">
+          <h1 className="text-2xl sm:text-3xl font-bold text-foreground">User Management</h1>
+          <p className="text-muted-foreground mt-1 text-sm">View and manage user accounts and permissions</p>
+        </div>
 
           {/* Success/Error Messages */}
           {success && (
@@ -623,9 +620,7 @@ export default function AdminUsersPage() {
               </div>
             </div>
           )}
-        </div>
-        <Footer />
-      </div>
+      </AdminLayout>
     </ProtectedRoute>
   );
 }

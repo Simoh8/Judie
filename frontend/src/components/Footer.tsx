@@ -15,7 +15,7 @@ const footerLinks = {
     { name: "About", href: "/about" },
     { name: "Blog", href: "/blog" },
     { name: "Careers", href: "/careers" },
-    { name: "Press", href: "/press" },
+    // { name: "Press", href: "/press" },
   ],
   support: [
     { name: "Help center", href: "/help-center" },
@@ -34,14 +34,14 @@ const socialLinks = [
 
 export default function Footer() {
   return (
-    <footer className="bg-gray-50 dark:bg-ios-gray-900 py-16 px-6">
+    <footer className="bg-background-secondary py-16 px-6 border-t border-border">
       <div className="max-w-7xl mx-auto">
         <div className="grid md:grid-cols-4 gap-12 mb-12">
           <div className="md:col-span-1">
             <a href="/" className="text-3xl font-bold text-ios-blue mb-4 block">
               Actually Doing
             </a>
-            <p className="text-foreground/60 mb-6">
+            <p className="text-muted-foreground mb-6">
               Less distraction. More feel-good focus.
             </p>
             <div className="flex gap-4">
@@ -49,10 +49,10 @@ export default function Footer() {
                 <a
                   key={social.label}
                   href={social.href}
-                  className="p-2 rounded-full bg-ios-gray-100 dark:bg-ios-gray-800 hover:bg-ios-gray-200 dark:hover:bg-ios-gray-700 transition-colors"
+                  className="p-2 rounded-full bg-secondary hover:bg-secondary transition-colors"
                   aria-label={social.label}
                 >
-                  <social.icon size={20} className="text-foreground/70" />
+                  <social.icon size={20} className="text-muted-foreground" />
                 </a>
               ))}
             </div>
@@ -65,7 +65,7 @@ export default function Footer() {
                 <li key={link.name}>
                   <a
                     href={link.href}
-                    className="text-foreground/60 hover:text-ios-blue transition-colors"
+                    className="text-muted-foreground hover:text-ios-blue transition-colors"
                   >
                     {link.name}
                   </a>
@@ -81,7 +81,7 @@ export default function Footer() {
                 <li key={link.name}>
                   <a
                     href={link.href}
-                    className="text-foreground/60 hover:text-ios-blue transition-colors"
+                    className="text-muted-foreground hover:text-ios-blue transition-colors"
                   >
                     {link.name}
                   </a>
@@ -97,7 +97,7 @@ export default function Footer() {
                 <li key={link.name}>
                   <a
                     href={link.href}
-                    className="text-foreground/60 hover:text-ios-blue transition-colors"
+                    className="text-muted-foreground hover:text-ios-blue transition-colors"
                   >
                     {link.name}
                   </a>
@@ -107,11 +107,11 @@ export default function Footer() {
           </div>
         </div>
 
-        <div className="border-t border-ios-gray-200 dark:border-ios-gray-800 pt-8 flex flex-col md:flex-row justify-between items-center gap-4">
-          <p className="text-foreground/50 text-sm">
+        <div className="border-t border-border pt-8 flex flex-col md:flex-row justify-between items-center gap-4">
+          <p className="text-muted-foreground text-sm">
             © {currentYear} Actually Doing. All rights reserved.
           </p>
-          <p className="text-foreground/50 text-sm">
+          <p className="text-muted-foreground text-sm">
             Made with ❤️ for actually doing minds
           </p>
         </div>

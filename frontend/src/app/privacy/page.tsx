@@ -1,8 +1,6 @@
 "use client";
 
 import { Shield, Eye, Lock, Cookie, Trash2, User } from "lucide-react";
-import Navbar from "@/components/Navbar";
-import Footer from "@/components/Footer";
 
 export default function PrivacyPage() {
   const currentDate = new Date().toLocaleDateString('en-US', {
@@ -59,23 +57,21 @@ export default function PrivacyPage() {
   ];
 
   return (
-    <div className="min-h-screen bg-white dark:bg-ios-gray-950">
-      <Navbar />
-      
-      <main className="pt-24 pb-16 px-6">
+    <div className="min-h-screen bg-background">
+      <main className="pb-16 px-6">
         <div className="max-w-4xl mx-auto">
           {/* Hero Section */}
           <div className="text-center mb-16">
-            <div className="w-20 h-20 rounded-full bg-ios-blue/10 flex items-center justify-center mx-auto mb-6">
-              <Shield size={40} className="text-ios-blue" />
+            <div className="w-20 h-20 rounded-full bg-primary/10 flex items-center justify-center mx-auto mb-6">
+              <Shield size={40} className="text-primary" />
             </div>
             <h1 className="text-5xl md:text-6xl font-bold text-foreground mb-6">
               Privacy Policy
             </h1>
-            <p className="text-xl text-foreground/60 max-w-2xl mx-auto">
+            <p className="text-xl text-muted-foreground max-w-2xl mx-auto">
               Your privacy is important to us. This policy explains how we collect, use, and protect your personal information.
             </p>
-            <p className="text-sm text-foreground/40 mt-4">
+            <p className="text-sm text-muted-foreground mt-4">
               Last updated: {currentDate}
             </p>
           </div>
@@ -83,10 +79,10 @@ export default function PrivacyPage() {
           {/* Introduction */}
           <div className="card-ios ios-shadow-lg p-8 mb-12">
             <h2 className="text-2xl font-bold text-foreground mb-4">Our Commitment</h2>
-            <p className="text-foreground/60 mb-4">
+            <p className="text-muted-foreground mb-4">
               At Actually Doing, we believe that privacy is a fundamental right. We are committed to protecting your personal information and being transparent about our data practices. This privacy policy applies to our website, mobile applications, and all services we provide.
             </p>
-            <p className="text-foreground/60">
+            <p className="text-muted-foreground">
               By using Actually Doing, you agree to the collection and use of information in accordance with this policy. If you disagree with any part of this policy, please do not use our services.
             </p>
           </div>
@@ -157,8 +153,6 @@ export default function PrivacyPage() {
           </div>
         </div>
       </main>
-
-      <Footer />
     </div>
   );
 }

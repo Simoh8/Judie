@@ -3,8 +3,6 @@
 import { useState, useEffect, useCallback } from "react";
 import { useAuth } from "@/contexts/AuthContext";
 import ProtectedRoute from "@/components/ProtectedRoute";
-import Navbar from "@/components/Navbar";
-import Footer from "@/components/Footer";
 import AddPaymentMethodModal from "@/components/AddPaymentMethodModal";
 import UpdateBillingInfoModal from "@/components/UpdateBillingInfoModal";
 import { 
@@ -218,9 +216,7 @@ const handleDownloadInvoice = useCallback(async (invoice: Invoice) => {
 
   return (
     <ProtectedRoute>
-      <div className="min-h-screen bg-gray-50 dark:bg-ios-gray-900/50">
-        <Navbar />
-
+      <div className="min-h-screen bg-background-secondary">
         {/* Toast notification */}
         {toast && (
           <div
@@ -239,7 +235,7 @@ const handleDownloadInvoice = useCallback(async (invoice: Invoice) => {
           </div>
         )}
 
-        <main className="pt-24 px-6 pb-12">
+        <main className="pt-8 px-6 pb-12">
           <div className="max-w-7xl mx-auto">
             <div className="mb-8 animate-slide-up">
               <h1 className="text-4xl font-bold mb-2 text-foreground">Billing & Subscription</h1>
@@ -531,7 +527,7 @@ const handleDownloadInvoice = useCallback(async (invoice: Invoice) => {
                     <Link href="/help-center" className="block w-full btn-ios btn-secondary text-sm text-center">
                       Visit Help Center
                     </Link>
-                    <a href="mailto:support@actuallydoing.com" className="block w-full btn-ios btn-primary text-sm text-center">
+                    <a href="mailto:actuallydoing@gmail.com" className="block w-full btn-ios btn-primary text-sm text-center">
                       Contact Support
                     </a>
                   </div>
@@ -540,7 +536,6 @@ const handleDownloadInvoice = useCallback(async (invoice: Invoice) => {
             </div>
           </div>
         </main>
-        <Footer />
       </div>
 
       {/* Modals */}

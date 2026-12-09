@@ -2,8 +2,6 @@
 
 import { useEffect, useState, Suspense } from "react";
 import { useSearchParams, useRouter } from "next/navigation";
-import Navbar from "@/components/Navbar";
-import Footer from "@/components/Footer";
 import { CheckCircle, XCircle, Loader2 } from "lucide-react";
 
 function PaymentCallbackContent() {
@@ -92,21 +90,19 @@ function PaymentCallbackContent() {
   };
 
   return (
-    <div className="min-h-screen bg-white dark:bg-ios-gray-950">
-      <Navbar />
-      
-      <main className="pt-24 pb-16 px-6">
+    <div className="min-h-screen bg-background">
+      <main className="pb-16 px-6">
         <div className="max-w-2xl mx-auto">
           <div className="card-ios ios-shadow-lg p-12 text-center">
             {status === 'loading' && (
               <>
                 <div className="flex justify-center mb-6">
-                  <Loader2 className="animate-spin text-ios-blue" size={64} />
+                  <Loader2 className="animate-spin text-primary" size={64} />
                 </div>
                 <h1 className="text-2xl font-bold text-foreground mb-4">
                   Verifying Payment...
                 </h1>
-                <p className="text-foreground/60">
+                <p className="text-muted-foreground">
                   Please wait while we verify your payment with Paystack.
                 </p>
               </>
@@ -122,7 +118,7 @@ function PaymentCallbackContent() {
                 <h1 className="text-2xl font-bold text-foreground mb-4">
                   Payment Successful!
                 </h1>
-                <p className="text-foreground/60 mb-8">
+                <p className="text-muted-foreground mb-8">
                   {message}
                 </p>
                 <button
@@ -144,7 +140,7 @@ function PaymentCallbackContent() {
                 <h1 className="text-2xl font-bold text-foreground mb-4">
                   Payment Failed
                 </h1>
-                <p className="text-foreground/60 mb-8">
+                <p className="text-muted-foreground mb-8">
                   {message}
                 </p>
                 <div className="flex gap-4 justify-center">
@@ -166,8 +162,6 @@ function PaymentCallbackContent() {
           </div>
         </div>
       </main>
-
-      <Footer />
     </div>
   );
 }
@@ -175,13 +169,12 @@ function PaymentCallbackContent() {
 export default function PaymentCallbackPage() {
   return (
     <Suspense fallback={
-      <div className="min-h-screen bg-white dark:bg-ios-gray-950">
-        <Navbar />
-        <main className="pt-24 pb-16 px-6">
+      <div className="min-h-screen bg-background">
+        <main className="pb-16 px-6">
           <div className="max-w-2xl mx-auto">
             <div className="card-ios ios-shadow-lg p-12 text-center">
               <div className="flex justify-center mb-6">
-                <Loader2 className="animate-spin text-ios-blue" size={64} />
+                <Loader2 className="animate-spin text-primary" size={64} />
               </div>
               <h1 className="text-2xl font-bold text-foreground mb-4">
                 Loading...
@@ -189,7 +182,6 @@ export default function PaymentCallbackPage() {
             </div>
           </div>
         </main>
-        <Footer />
       </div>
     }>
       <PaymentCallbackContent />

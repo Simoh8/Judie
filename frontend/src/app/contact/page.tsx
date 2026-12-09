@@ -2,8 +2,6 @@
 
 import { useState } from "react";
 import { Mail, MapPin, MessageSquare, Send, Clock, Users } from "lucide-react";
-import Navbar from "@/components/Navbar";
-import Footer from "@/components/Footer";
 
 export default function ContactPage() {
   const currentDate = new Date().toLocaleDateString('en-US', {
@@ -20,35 +18,48 @@ export default function ContactPage() {
   });
   const [loading, setLoading] = useState(false);
   const [submitted, setSubmitted] = useState(false);
+  const [error, setError] = useState<string | null>(null);
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     setLoading(true);
-    // Simulate form submission
-    setTimeout(() => {
-      setLoading(false);
+    setError(null);
+    try {
+      const response = await fetch("/api/contact", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(formData),
+      });
+      const data = await response.json();
+      if (!response.ok || !data.success) {
+        throw new Error(data.error || "Failed to send message. Please try again.");
+      }
       setSubmitted(true);
       setFormData({ name: "", email: "", subject: "", message: "" });
-    }, 1000);
+    } catch (err) {
+      setError(err instanceof Error ? err.message : "Failed to send message. Please try again.");
+    } finally {
+      setLoading(false);
+    }
   };
 
   const contactMethods = [
     {
       icon: Mail,
       title: "Email",
-      value: "support@actuallydoing.com",
+      value: "actuallydoing@gmail.com",
       description: "We'll respond within 24 hours",
     },
     {
       icon: MessageSquare,
       title: "Live Chat",
-      value: "Available 9AM - 6PM EST",
+      value: "Available 9AM - 6PM PST",
       description: "Chat with our support team",
     },
     {
       icon: MapPin,
       title: "Office",
-      value: "San Francisco, CA",
+      value: "San Francisco, CA & Nairobi, Kenya",
       description: "Remote-first company",
     },
   ];
@@ -56,7 +67,7 @@ export default function ContactPage() {
   const faqs = [
     {
       question: "What's the best way to reach support?",
-      answer: "For quick questions, try our live chat during business hours. For detailed inquiries, email us at support@actuallydoing.com.",
+      answer: "For quick questions, try our live chat during business hours. For detailed inquiries, email us at actuallydoing@gmail.com.",
     },
     {
       question: "Do you offer phone support?",
@@ -69,20 +80,18 @@ export default function ContactPage() {
   ];
 
   return (
-    <div className="min-h-screen bg-white dark:bg-ios-gray-950">
-      <Navbar />
-      
-      <main className="pt-24 pb-16 px-6">
+    <div className="min-h-screen bg-background">
+      <main className="pb-16 px-6">
         <div className="max-w-7xl mx-auto">
           {/* Hero Section */}
           <div className="text-center mb-16">
             <h1 className="text-5xl md:text-6xl font-bold text-foreground mb-6">
               Contact Us
             </h1>
-            <p className="text-xl text-foreground/60 max-w-2xl mx-auto">
+            <p className="text-xl text-muted-foreground max-w-2xl mx-auto">
               Have questions? We&apos;d love to hear from you. Send us a message and we&apos;ll respond as soon as possible.
             </p>
-            <p className="text-sm text-foreground/40 mt-4">
+            <p className="text-sm text-muted-foreground mt-4">
               Last updated: {currentDate}
             </p>
           </div>
@@ -108,6 +117,11 @@ export default function ContactPage() {
                 </div>
               ) : (
                 <form onSubmit={handleSubmit} className="space-y-6">
+                  {error && (
+                    <div className="p-3 bg-red-100 dark:bg-red-900/30 text-red-600 dark:text-red-300 rounded-xl text-sm">
+                      {error}
+                    </div>
+                  )}
                   <div>
                     <label className="block text-sm font-medium mb-2 text-foreground">
                       Name
@@ -213,7 +227,8 @@ export default function ContactPage() {
                   Business Hours
                 </h3>
                 <p className="text-foreground/60">
-                  Monday - Friday: 9:00 AM - 6:00 PM EST<br />
+                  Monday - Friday: 9:00 AM - 6:00 PM PST<br />
+                  Monday - Friday: 9:00 AM - 6:00 PM EAT<br />
                   Saturday - Sunday: Closed
                 </p>
               </div>
@@ -249,8 +264,6 @@ export default function ContactPage() {
           </div>
         </div>
       </main>
-
-      <Footer />
     </div>
   );
 }

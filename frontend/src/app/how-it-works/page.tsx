@@ -1,8 +1,6 @@
 "use client";
 
 import { Clock, Users, Target, Zap, Shield, Sparkles } from "lucide-react";
-import Navbar from "@/components/Navbar";
-import Footer from "@/components/Footer";
 
 export default function HowItWorksPage() {
   const currentDate = new Date().toLocaleDateString('en-US', {
@@ -53,20 +51,18 @@ export default function HowItWorksPage() {
   ];
 
   return (
-    <div className="min-h-screen bg-white dark:bg-ios-gray-950">
-      <Navbar />
-      
-      <main className="pt-24 pb-16 px-6">
+    <div className="min-h-screen bg-background">
+      <main className="pb-16 px-6">
         <div className="max-w-7xl mx-auto">
           {/* Hero Section */}
           <div className="text-center mb-16">
             <h1 className="text-5xl md:text-6xl font-bold text-foreground mb-6">
               How Actually Doing Works
             </h1>
-            <p className="text-xl text-foreground/60 max-w-2xl mx-auto">
+            <p className="text-xl text-muted-foreground max-w-2xl mx-auto">
               Achieve deep focus in just 4 simple steps. Our science-backed approach helps you build lasting focus habits.
             </p>
-            <p className="text-sm text-foreground/40 mt-4">
+            <p className="text-sm text-muted-foreground mt-4">
               Last updated: {currentDate}
             </p>
           </div>
@@ -80,16 +76,16 @@ export default function HowItWorksPage() {
               {steps.map((step, index) => (
                 <div key={index} className="relative">
                   <div className="card-ios ios-shadow-lg p-8 h-full">
-                    <div className="w-16 h-16 rounded-full bg-ios-blue/10 flex items-center justify-center mb-6">
-                      <step.icon size={32} className="text-ios-blue" />
+                    <div className="w-16 h-16 rounded-full bg-primary/10 flex items-center justify-center mb-6">
+                      <step.icon size={32} className="text-primary" />
                     </div>
-                    <div className="absolute top-4 right-4 w-8 h-8 rounded-full bg-ios-blue text-white flex items-center justify-center font-bold text-sm">
+                    <div className="absolute top-4 right-4 w-8 h-8 rounded-full bg-primary text-white flex items-center justify-center font-bold text-sm">
                       {index + 1}
                     </div>
                     <h3 className="text-xl font-semibold text-foreground mb-3">
                       {step.title}
                     </h3>
-                    <p className="text-foreground/60">
+                    <p className="text-muted-foreground">
                       {step.description}
                     </p>
                   </div>
@@ -137,8 +133,6 @@ export default function HowItWorksPage() {
           </div>
         </div>
       </main>
-
-      <Footer />
     </div>
   );
 }

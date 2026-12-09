@@ -5,9 +5,8 @@ import { useAuth } from "@/contexts/AuthContext";
 import { useSessionStore } from "@/stores/sessionStore";
 import { Session } from "@/lib/types";
 import ProtectedRoute from "@/components/ProtectedRoute";
+import AdminLayout from "@/components/admin/AdminLayout";
 import SessionForm from "@/components/SessionForm";
-import Navbar from "@/components/Navbar";
-import Footer from "@/components/Footer";
 import { Plus, Search, Filter, Play, Square, Users, Calendar, Clock, Trash2, Edit, Eye, Video, RefreshCw, RotateCcw, X } from "lucide-react";
 
 // Extend Session type with ongoing session properties
@@ -187,22 +186,20 @@ export default function AdminSessionsPage() {
 
   return (
     <ProtectedRoute>
-      <div className="min-h-screen bg-gray-50 dark:bg-ios-gray-900">
-        <Navbar />
-        <div className="max-w-7xl mx-auto px-6 py-8 pt-24">
-          <div className="flex justify-between items-center mb-8">
-            <div>
-              <h1 className="text-3xl font-bold text-foreground">Session Management</h1>
-              <p className="text-foreground/60 mt-2">Create and manage focus sessions</p>
-            </div>
-            <button
-              onClick={() => setIsFormOpen(true)}
-              className="btn-ios btn-primary flex items-center gap-2"
-            >
-              <Plus size={20} />
-              Create Session
-            </button>
+      <AdminLayout activeItem="sessions">
+        <div className="flex justify-between items-center mb-8">
+          <div>
+            <h1 className="text-2xl sm:text-3xl font-bold text-foreground">Session Management</h1>
+            <p className="text-muted-foreground mt-1 text-sm">Create and manage focus sessions</p>
           </div>
+          <button
+            onClick={() => setIsFormOpen(true)}
+            className="btn-ios btn-primary flex items-center gap-2"
+          >
+            <Plus size={20} />
+            Create Session
+          </button>
+        </div>
 
           {/* Stats Cards */}
           {stats && (
@@ -433,9 +430,7 @@ export default function AdminSessionsPage() {
             onSubmit={editingSession ? handleEditSession : handleCreateSession}
             initialData={editingSession}
           />
-        </div>
-        <Footer />
-      </div>
+      </AdminLayout>
     </ProtectedRoute>
   );
 }

@@ -177,8 +177,8 @@ export default function Hero() {
             <div className="flex flex-col sm:flex-row items-center gap-4 mb-12 h-[60px]">
               {loading ? (
                 <>
-                  <div className="w-52 h-[60px] bg-foreground/5 animate-pulse rounded-2xl" />
-                  <div className="w-40 h-[60px] bg-foreground/5 animate-pulse rounded-2xl" />
+                  <div className="w-52 h-[60px] bg-secondary animate-pulse rounded-2xl" />
+                  <div className="w-40 h-[60px] bg-secondary animate-pulse rounded-2xl" />
                 </>
               ) : user ? (
                 <>
@@ -203,45 +203,23 @@ export default function Hero() {
                 </>
               )}
             </div>
-
-            <div className="relative animate-scale-in" style={{ animationDelay: "0.3s" }}>
-              <div className="card-ios ios-shadow-lg p-6 md:p-8 bg-gradient-to-br from-white to-gray-50 dark:from-ios-gray-800 dark:to-ios-gray-900">
-                <div className="grid grid-cols-3 gap-6">
-                  <div className="text-center">
-                    <div className="text-3xl md:text-4xl font-bold text-ios-blue mb-2">50k+</div>
-                    <div className="text-xs md:text-sm text-foreground/60">Active members</div>
-                  </div>
-                  <div className="text-center">
-                    <div className="text-3xl md:text-4xl font-bold text-ios-green mb-2">2M+</div>
-                    <div className="text-xs md:text-sm text-foreground/60">Focus hours</div>
-                  </div>
-                  <div className="text-center">
-                    <div className="text-3xl md:text-4xl font-bold text-ios-orange mb-2">4.9★</div>
-                    <div className="text-xs md:text-sm text-foreground/60">App rating</div>
-                  </div>
-                </div>
-              </div>
-
-              <div className="absolute -top-4 -left-4 w-24 h-24 bg-ios-blue/20 rounded-full blur-3xl animate-float" />
-              <div className="absolute -bottom-4 -right-4 w-32 h-32 bg-ios-purple/20 rounded-full blur-3xl animate-float" style={{ animationDelay: "1s" }} />
-            </div>
           </div>
 
           {/* Right Column - Upcoming Sessions */}
           <div className="animate-slide-up" style={{ animationDelay: "0.2s" }}>
-            <div className="card-ios ios-shadow-lg p-6 bg-gradient-to-br from-white to-gray-50 dark:from-ios-gray-800 dark:to-ios-gray-900 max-h-[600px] overflow-y-auto animate-pulse-glow">
+            <div className="card-ios ios-shadow-lg p-6 bg-gradient-to-br from-card to-muted max-h-[600px] overflow-y-auto animate-pulse-glow">
               <div className="mb-6">
                 <h2 className="text-2xl font-bold mb-2 text-foreground">Upcoming Sessions</h2>
-                <p className="text-sm text-foreground/70">Join a live focus session</p>
+                <p className="text-sm text-muted-foreground">Join a live focus session</p>
               </div>
 
               {sessionsLoading ? (
                 <div className="space-y-4">
                   {[1, 2, 3].map((i) => (
                     <div key={i} className="animate-pulse">
-                      <div className="h-4 bg-foreground/10 rounded mb-2 w-3/4"></div>
-                      <div className="h-3 bg-foreground/5 rounded mb-2 w-1/2"></div>
-                      <div className="h-10 bg-foreground/5 rounded"></div>
+                      <div className="h-4 bg-muted rounded mb-2 w-3/4"></div>
+                      <div className="h-3 bg-muted rounded mb-2 w-1/2"></div>
+                      <div className="h-10 bg-muted rounded"></div>
                     </div>
                   ))}
                 </div>
@@ -258,12 +236,12 @@ export default function Hero() {
                         className="animate-slide-up"
                         style={{ animationDelay: `${index * 0.1}s` }}
                       >
-                        <div className="border border-foreground/10 rounded-xl p-4 hover:border-ios-blue/30 transition-all duration-300 hover:scale-105 hover:shadow-lg hover:bg-gradient-to-br hover:from-white hover:to-blue-50 dark:hover:from-ios-gray-800 dark:hover:to-ios-gray-700">
+                        <div className="border border-border rounded-xl p-4 hover:border-ios-blue/30 transition-all duration-300 hover:scale-105 hover:shadow-lg hover:bg-gradient-to-br hover:from-card hover:to-accent">
                           <div className="flex items-center gap-2 mb-3">
                             <div className={`bg-gradient-to-br ${config.color} w-8 h-8 rounded-lg flex items-center justify-center hover:scale-110 transition-transform duration-300`}>
                               <Icon size={16} className="text-white" />
                             </div>
-                            <span className="text-xs font-medium text-foreground/60">
+                            <span className="text-xs font-medium text-muted-foreground">
                               {config.label}
                             </span>
                           </div>
@@ -273,15 +251,15 @@ export default function Hero() {
                           </h3>
 
                           <div className="space-y-1 mb-3">
-                            <div className="flex items-center gap-2 text-xs text-foreground/70">
+                            <div className="flex items-center gap-2 text-xs text-muted-foreground">
                               <Calendar size={14} />
                               <span>{formatDate(session.scheduledFor)}</span>
                             </div>
-                            <div className="flex items-center gap-2 text-xs text-foreground/70">
+                            <div className="flex items-center gap-2 text-xs text-muted-foreground">
                               <Clock size={14} />
                               <span>{formatTime(session.scheduledFor)} • {session.duration} min</span>
                             </div>
-                            <div className="flex items-center gap-2 text-xs text-foreground/70">
+                            <div className="flex items-center gap-2 text-xs text-muted-foreground">
                               <Users size={14} />
                               <span>{session.currentParticipants}/{session.maxParticipants} joined</span>
                             </div>
@@ -311,7 +289,7 @@ export default function Hero() {
 
                   {sessions.length === 0 && (
                     <div className="text-center py-8">
-                      <p className="text-foreground/60 text-sm">No upcoming sessions scheduled</p>
+                      <p className="text-muted-foreground text-sm">No upcoming sessions scheduled</p>
                     </div>
                   )}
 

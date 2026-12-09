@@ -2,8 +2,6 @@
 
 import { useEffect, useState, Suspense } from "react";
 import { useSearchParams, useRouter } from "next/navigation";
-import Navbar from "@/components/Navbar";
-import Footer from "@/components/Footer";
 import AuthModal from "@/components/AuthModal";
 import { useAuth } from "@/contexts/AuthContext";
 
@@ -27,16 +25,14 @@ function AuthContent() {
   };
 
   return (
-    <div className="min-h-screen bg-white dark:bg-ios-gray-950">
-      <Navbar />
-      
-      <main className="pt-24 pb-16 px-6">
+    <div className="min-h-screen bg-background">
+      <main className="pb-16 px-6">
         <div className="max-w-md mx-auto">
           <div className="text-center mb-8">
             <h1 className="text-3xl font-bold text-foreground mb-2">
               Sign In Required
             </h1>
-            <p className="text-foreground/60">
+            <p className="text-muted-foreground">
               Please sign in to continue
             </p>
           </div>
@@ -47,15 +43,13 @@ function AuthContent() {
         isOpen={isAuthModalOpen} 
         onClose={handleAuthClose}
       />
-      
-      <Footer />
     </div>
   );
 }
 
 export default function AuthPage() {
   return (
-    <Suspense fallback={<div className="min-h-screen bg-white dark:bg-ios-gray-950" />}>
+    <Suspense fallback={<div className="min-h-screen bg-background" />}>
       <AuthContent />
     </Suspense>
   );

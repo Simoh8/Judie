@@ -5,7 +5,6 @@ import { useState, useEffect } from "react";
 import { useAuth } from "@/contexts/AuthContext";
 import { useUserStore } from "@/stores/userStore";
 import ProtectedRoute from "@/components/ProtectedRoute";
-import Navbar from "@/components/Navbar";
 import { User, Mail, Calendar, Clock, Users, Save, CheckCircle, AlertCircle, Crown, Zap, ArrowUpRight, ShieldCheck } from "lucide-react";
 
 interface ActivePackageInfo {
@@ -125,9 +124,7 @@ export default function Profile() {
 
   return (
     <ProtectedRoute>
-      <div className="min-h-screen bg-gray-50 dark:bg-ios-gray-900/50">
-        <Navbar />
-
+      <div className="min-h-screen bg-background-secondary">
         {/* Toast notification */}
         {toast && (
           <div
@@ -146,7 +143,7 @@ export default function Profile() {
           </div>
         )}
 
-        <main className="pt-24 px-6 pb-12">
+        <main className="pt-8 px-6 pb-12">
           <div className="max-w-4xl mx-auto">
             <div className="mb-8 animate-slide-up">
               <h1 className="text-4xl font-bold mb-2 text-foreground">Profile</h1>

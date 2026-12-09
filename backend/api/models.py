@@ -442,3 +442,36 @@ class UserActivity(models.Model):
             models.Index(fields=['created_at']),
         ]
 
+
+class ContactMessage(models.Model):
+    """Messages submitted through the public Contact Us form"""
+
+    STATUS_CHOICES = [
+        ('new', 'New'),
+        ('read', 'Read'),
+        ('replied', 'Replied'),
+        ('archived', 'Archived'),
+    ]
+
+    SUBJECT_CHOICES = [
+        ('general', 'General Inquiry'),
+        ('support', 'Technical Support'),
+        ('billing', 'Billing Question'),
+        ('feedback', 'Feedback'),
+        ('partnership', 'Partnership'),
+    ]
+
+    name = models.CharField(max_length=200)
+    email = models.EmailField()
+    subject = models.CharField(max_length=20, choices=SUBJECT_CHOICES, default='general')
+    message = models.TextField()
+    status = models.CharField(max_length=20, choices=STATUS_CHOICES, default='new')
+    created_at = models.DateTimeField(auto_now_add=True)
+    updated_at = models.DateTimeField(auto_now=True)
+
+    def __str__(self):
+        return f"{self.name} <{self.email}> - {self.get_subject_display()} ({self.status})"
+
+    class Meta:
+        ordering = ['-created_at']
+

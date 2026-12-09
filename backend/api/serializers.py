@@ -1,6 +1,6 @@
 from rest_framework import serializers
 from django.utils import timezone
-from .models import User, Session, Booking, Review, LeadRequest, Package, Purchase, SystemSettings, PaymentMethod, UserActivity
+from .models import User, Session, Booking, Review, LeadRequest, Package, Purchase, SystemSettings, PaymentMethod, UserActivity, ContactMessage
 
 
 class UserSerializer(serializers.ModelSerializer):
@@ -337,3 +337,16 @@ class UserActivitySerializer(serializers.ModelSerializer):
                   'purchase', 'packageName', 'lead_request', 'description', 'metadata', 
                   'sessions_consumed', 'lead_requests_consumed', 'createdAt']
         read_only_fields = ['id', 'userEmail', 'sessionTitle', 'packageName', 'createdAt', 'activityTypeDisplay']
+
+
+class ContactMessageSerializer(serializers.ModelSerializer):
+    subjectDisplay = serializers.CharField(source='get_subject_display', read_only=True)
+    statusDisplay = serializers.CharField(source='get_status_display', read_only=True)
+    createdAt = serializers.DateTimeField(source='created_at', read_only=True)
+    updatedAt = serializers.DateTimeField(source='updated_at', read_only=True)
+
+    class Meta:
+        model = ContactMessage
+        fields = ['id', 'name', 'email', 'subject', 'subjectDisplay', 'message',
+                  'status', 'statusDisplay', 'createdAt', 'updatedAt']
+        read_only_fields = ['id', 'createdAt', 'updatedAt']

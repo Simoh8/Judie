@@ -1,8 +1,6 @@
 "use client";
 
 import Link from "next/link";
-import Navbar from "@/components/Navbar";
-import Footer from "@/components/Footer";
 import {
   Heart,
   Brain,
@@ -51,32 +49,18 @@ const values = [
 
 const team = [
   {
-    name: "Dr. Aliya Khatun",
-    role: "Co-founder & Head of Science",
+    name: "Judie Sharlet",
+    role: "Founder",
     bio: "Cognitive neuroscientist with a decade of research into attention disorders. Built Actually Doing after seeing how body doubling transformed her own ADHD patients.",
-    initials: "AK",
+    initials: "JS",
     gradient: "from-ios-blue to-purple-500",
   },
   {
-    name: "Marcus Webb",
-    role: "Co-founder & CEO",
-    bio: "Former remote team lead who struggled with distraction. Created the first Actually Doing sessions in a Zoom call with 12 friends — and never looked back.",
-    initials: "MW",
-    gradient: "from-ios-green to-teal-400",
-  },
-  {
-    name: "Priya Sharma",
-    role: "Head of Community",
-    bio: "Community builder and certified ADHD coach. Ensures every Actually Doing session feels safe, inclusive, and genuinely productive for all kinds of minds.",
-    initials: "PS",
-    gradient: "from-ios-orange to-red-400",
-  },
-  {
-    name: "Liam O'Brien",
+    name: "Simon Muturi",
     role: "Lead Engineer",
     bio: "Full-stack engineer and productivity nerd. Obsessed with building tools that get out of your way and let you focus on what actually matters.",
-    initials: "LO",
-    gradient: "from-purple-500 to-ios-blue",
+    initials: "SM",
+    gradient: "from-ios-green to-teal-400",
   },
 ];
 
@@ -97,12 +81,10 @@ const stats = [
 
 export default function AboutPage() {
   return (
-    <div className="min-h-screen">
-      <Navbar />
-
+    <div className="min-h-screen bg-background">
       {/* ── Hero ── */}
-      <section className="min-h-[60vh] flex items-center justify-center pt-24 pb-16 px-6 relative overflow-hidden">
-        <div className="absolute inset-0 bg-gradient-to-br from-blue-50 via-white to-purple-50 dark:from-ios-gray-900 dark:via-black dark:to-ios-gray-800 -z-10" />
+      <section className="min-h-[60vh] flex items-center justify-center pt-8 pb-16 px-6 relative overflow-hidden">
+        <div className="absolute inset-0 bg-gradient-to-br from-blue-50 via-white to-purple-50 dark:from-background dark:via-background-secondary dark:to-background-tertiary -z-10" />
         <div className="absolute -top-20 -left-20 w-96 h-96 bg-ios-blue/10 rounded-full blur-3xl" />
         <div className="absolute -bottom-20 -right-20 w-96 h-96 bg-purple-500/10 rounded-full blur-3xl" />
 
@@ -136,7 +118,7 @@ export default function AboutPage() {
                 <div className={`text-4xl md:text-5xl font-bold mb-2 ${stat.color}`}>
                   {stat.value}
                 </div>
-                <div className="text-sm text-foreground/60">{stat.label}</div>
+                <div className="text-sm text-muted-foreground">{stat.label}</div>
               </div>
             ))}
           </div>
@@ -147,21 +129,21 @@ export default function AboutPage() {
       <section className="py-24 px-6">
         <div className="max-w-5xl mx-auto">
           <div className="card-ios ios-shadow-lg p-10 md:p-16 relative overflow-hidden">
-            <div className="absolute inset-0 bg-gradient-to-br from-ios-blue/5 via-purple-500/5 to-transparent" />
+            <div className="absolute inset-0 bg-gradient-to-br from-primary/5 via-purple-500/5 to-transparent" />
             <div className="relative z-10">
-              <Quote size={48} className="text-ios-blue/30 mb-6" />
+              <Quote size={48} className="text-primary/30 mb-6" />
               <blockquote className="text-2xl md:text-3xl font-semibold text-foreground leading-relaxed mb-8">
                 &ldquo;The hardest part of any task isn&apos;t the work itself — it&apos;s
                 getting started and staying present. Actually Doing exists to solve
                 exactly that.&rdquo;
               </blockquote>
               <div className="flex items-center gap-4">
-                <div className="w-14 h-14 rounded-full bg-gradient-to-br from-ios-blue to-purple-500 flex items-center justify-center text-white font-bold text-lg">
-                  AK
+                <div className="w-14 h-14 rounded-full bg-gradient-to-br from-primary to-purple-500 flex items-center justify-center text-white font-bold text-lg">
+                  JS
                 </div>
                 <div>
-                  <div className="font-semibold text-foreground">Dr. Aliya Khatun</div>
-                  <div className="text-foreground/60 text-sm">Co-founder & Head of Science</div>
+                  <div className="font-semibold text-foreground">Judie Sharlet</div>
+                  <div className="text-muted-foreground text-sm">Founder</div>
                 </div>
               </div>
             </div>
@@ -170,13 +152,13 @@ export default function AboutPage() {
       </section>
 
       {/* ── Values ── */}
-      <section className="py-24 px-6 bg-gray-50 dark:bg-ios-gray-900/50">
+      <section className="py-24 px-6 bg-background-secondary">
         <div className="max-w-7xl mx-auto">
           <div className="text-center mb-16 animate-slide-up">
             <h2 className="text-4xl md:text-5xl font-bold mb-4 text-foreground">
               What we stand for
             </h2>
-            <p className="text-xl text-foreground/70 max-w-2xl mx-auto">
+            <p className="text-xl text-muted-foreground max-w-2xl mx-auto">
               Four beliefs that shape every decision we make
             </p>
           </div>
@@ -194,7 +176,7 @@ export default function AboutPage() {
                   <v.icon size={28} />
                 </div>
                 <h3 className="text-xl font-semibold mb-3 text-foreground">{v.title}</h3>
-                <p className="text-foreground/70 leading-relaxed">{v.description}</p>
+                <p className="text-muted-foreground leading-relaxed">{v.description}</p>
               </div>
             ))}
           </div>
@@ -208,7 +190,7 @@ export default function AboutPage() {
             <h2 className="text-4xl md:text-5xl font-bold mb-4 text-foreground">
               How we got here
             </h2>
-            <p className="text-xl text-foreground/70">From a Zoom experiment to a global focus community</p>
+            <p className="text-xl text-muted-foreground">From a Zoom experiment to a global focus community</p>
           </div>
 
           <div className="relative">
@@ -240,18 +222,18 @@ export default function AboutPage() {
       </section>
 
       {/* ── Team ── */}
-      <section className="py-24 px-6 bg-gray-50 dark:bg-ios-gray-900/50">
+      <section className="py-24 px-6 bg-background-secondary">
         <div className="max-w-7xl mx-auto">
           <div className="text-center mb-16 animate-slide-up">
             <h2 className="text-4xl md:text-5xl font-bold mb-4 text-foreground">
               Meet the team
             </h2>
-            <p className="text-xl text-foreground/70 max-w-2xl mx-auto">
+            <p className="text-xl text-muted-foreground max-w-2xl mx-auto">
               A small, passionate crew obsessed with helping people do their best work
             </p>
           </div>
 
-          <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
+          <div className="grid md:grid-cols-2 max-w-3xl mx-auto gap-6">
             {team.map((member, i) => (
               <div
                 key={member.name}
@@ -264,8 +246,8 @@ export default function AboutPage() {
                   {member.initials}
                 </div>
                 <h3 className="text-lg font-semibold text-foreground mb-1">{member.name}</h3>
-                <p className="text-ios-blue text-sm font-medium mb-3">{member.role}</p>
-                <p className="text-foreground/60 text-sm leading-relaxed">{member.bio}</p>
+                <p className="text-primary text-sm font-medium mb-3">{member.role}</p>
+                <p className="text-muted-foreground text-sm leading-relaxed">{member.bio}</p>
               </div>
             ))}
           </div>
@@ -290,21 +272,21 @@ export default function AboutPage() {
       </section>
 
       {/* ── CTA ── */}
-      <section className="py-24 px-6 bg-gray-50 dark:bg-ios-gray-900/50">
+      <section className="py-24 px-6 bg-background-secondary">
         <div className="max-w-4xl mx-auto">
           <div className="card-ios ios-shadow-lg p-12 md:p-16 text-center relative overflow-hidden animate-slide-up">
-            <div className="absolute inset-0 bg-gradient-to-br from-ios-blue/5 via-purple-500/5 to-ios-orange/5" />
-            <div className="absolute -top-10 -left-10 w-40 h-40 bg-ios-blue/10 rounded-full blur-3xl animate-float" />
+            <div className="absolute inset-0 bg-gradient-to-br from-primary/5 via-purple-500/5 to-ios-orange/5" />
+            <div className="absolute -top-10 -left-10 w-40 h-40 bg-primary/10 rounded-full blur-3xl animate-float" />
             <div
               className="absolute -bottom-10 -right-10 w-40 h-40 bg-purple-500/10 rounded-full blur-3xl animate-float"
               style={{ animationDelay: "1.5s" }}
             />
             <div className="relative z-10">
-              <Globe size={40} className="text-ios-blue mx-auto mb-6" />
+              <Globe size={40} className="text-primary mx-auto mb-6" />
               <h2 className="text-4xl md:text-5xl font-bold mb-6 text-foreground">
                 Join the community
               </h2>
-              <p className="text-xl text-foreground/70 mb-10 max-w-2xl mx-auto leading-relaxed">
+              <p className="text-xl text-muted-foreground mb-10 max-w-2xl mx-auto leading-relaxed">
                 Thousands of people are already doing their best work with Actually Doing.
                 Your spot is waiting.
               </p>
@@ -320,13 +302,11 @@ export default function AboutPage() {
                   How it works
                 </Link>
               </div>
-              <p className="mt-6 text-sm text-foreground/50">No credit card required • Cancel anytime</p>
+              <p className="mt-6 text-sm text-muted-foreground">No credit card required • Cancel anytime</p>
             </div>
           </div>
         </div>
       </section>
-
-      <Footer />
     </div>
   );
 }

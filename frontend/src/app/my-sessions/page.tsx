@@ -7,7 +7,6 @@ import { useSessionStore } from "@/stores/sessionStore";
 import { Session } from "@/lib/types";
 import { api } from "@/lib/api";
 import ProtectedRoute from "@/components/ProtectedRoute";
-import Navbar from "@/components/Navbar";
 import SessionCard from "@/components/SessionCard";
 import ReviewModal from "@/components/ReviewModal";
 
@@ -166,13 +165,12 @@ export default function MySessions() {
 
   return (
     <ProtectedRoute>
-      <div className="min-h-screen bg-gray-50 dark:bg-ios-gray-900/50">
-        <Navbar />
-        <main className="pt-24 px-6 pb-12">
+      <div className="min-h-screen bg-background-secondary">
+        <main className="pt-8 px-6 pb-12">
           <div className="max-w-7xl mx-auto">
             <div className="mb-8 animate-slide-up">
               <h1 className="text-4xl font-bold mb-2 text-foreground">My Sessions</h1>
-              <p className="text-foreground/70">Your upcoming and completed focus sessions</p>
+              <p className="text-muted-foreground">Your upcoming and completed focus sessions</p>
             </div>
 
             {loading ? (

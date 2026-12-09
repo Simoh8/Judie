@@ -3,15 +3,55 @@
 @tailwind utilities;
 
 :root {
+  /* Light Mode */
   --background: #ffffff;
   --foreground: #171717;
+  --background-secondary: #f9fafb;
+  --background-tertiary: #f3f4f6;
+  --card: #ffffff;
+  --card-foreground: #171717;
+  --popover: #ffffff;
+  --popover-foreground: #171717;
+  --primary: #007AFF;
+  --primary-foreground: #ffffff;
+  --secondary: #f3f4f6;
+  --secondary-foreground: #171717;
+  --muted: #f3f4f6;
+  --muted-foreground: #6b7280;
+  --accent: #f3f4f6;
+  --accent-foreground: #171717;
+  --destructive: #ef4444;
+  --destructive-foreground: #ffffff;
+  --border: #e5e7eb;
+  --input: #e5e7eb;
+  --ring: #007AFF;
+  --radius: 0.75rem;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+.dark {
+  /* Dark Mode */
+  --background: #0a0a0a;
+  --foreground: #ededed;
+  --background-secondary: #111827;
+  --background-tertiary: #1f2937;
+  --card: #111827;
+  --card-foreground: #ededed;
+  --popover: #111827;
+  --popover-foreground: #ededed;
+  --primary: #007AFF;
+  --primary-foreground: #ffffff;
+  --secondary: #1f2937;
+  --secondary-foreground: #ededed;
+  --muted: #1f2937;
+  --muted-foreground: #9ca3af;
+  --accent: #1f2937;
+  --accent-foreground: #ededed;
+  --destructive: #dc2626;
+  --destructive-foreground: #ffffff;
+  --border: #374151;
+  --input: #374151;
+  --ring: #007AFF;
+  --radius: 0.75rem;
 }
 
 * {
@@ -34,25 +74,37 @@ html {
   .text-balance {
     text-wrap: balance;
   }
-  
+
   .glass {
     background: rgba(255, 255, 255, 0.8);
     backdrop-filter: blur(20px);
     -webkit-backdrop-filter: blur(20px);
   }
-  
+
+  .dark .glass {
+    background: rgba(17, 24, 39, 0.8);
+  }
+
   .glass-dark {
     background: rgba(0, 0, 0, 0.8);
     backdrop-filter: blur(20px);
     -webkit-backdrop-filter: blur(20px);
   }
-  
+
   .ios-shadow {
     box-shadow: 0 4px 24px rgba(0, 0, 0, 0.08);
   }
-  
+
   .ios-shadow-lg {
     box-shadow: 0 8px 32px rgba(0, 0, 0, 0.12);
+  }
+
+  .dark .ios-shadow {
+    box-shadow: 0 4px 24px rgba(0, 0, 0, 0.3);
+  }
+
+  .dark .ios-shadow-lg {
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.4);
   }
 }
 
@@ -60,21 +112,25 @@ html {
   .btn-ios {
     @apply px-6 py-3 rounded-full font-medium transition-all duration-300 transform hover:scale-105 active:scale-95;
   }
-  
+
   .btn-primary {
     @apply bg-ios-blue text-white hover:bg-blue-600;
   }
-  
+
   .btn-secondary {
-    @apply bg-ios-gray-100 text-ios-gray-900 hover:bg-ios-gray-200;
+    @apply bg-secondary text-secondary-foreground;
   }
-  
+
   .card-ios {
-    @apply bg-white rounded-3xl p-6 ios-shadow transition-all duration-300 hover:shadow-lg;
+    @apply bg-card rounded-3xl p-6 ios-shadow transition-all duration-300 hover:shadow-lg border border-border;
   }
-  
+
   .card-ios-dark {
-    @apply bg-ios-gray-900 rounded-3xl p-6 ios-shadow transition-all duration-300 hover:shadow-lg;
+    @apply bg-card rounded-3xl p-6 ios-shadow transition-all duration-300 hover:shadow-lg border border-border;
+  }
+
+  .input-ios {
+    @apply w-full px-4 py-3 rounded-xl border border-border bg-background text-foreground placeholder:text-muted-foreground focus:outline-none focus:ring-2 focus:ring-ring focus:border-transparent transition-all duration-200;
   }
 }
 
@@ -175,4 +231,62 @@ html {
 
 .animate-text-glow {
   animation: text-glow 3s ease-in-out infinite;
+}
+
+/* Blog post content styling */
+.prose {
+  max-width: none;
+}
+
+.prose h2 {
+  font-size: 1.875rem;
+  font-weight: 700;
+  margin-top: 2.5rem;
+  margin-bottom: 1rem;
+  color: var(--foreground);
+  line-height: 1.3;
+}
+
+.prose h3 {
+  font-size: 1.5rem;
+  font-weight: 600;
+  margin-top: 2rem;
+  margin-bottom: 0.75rem;
+  color: var(--foreground);
+  line-height: 1.4;
+}
+
+.prose p {
+  margin-bottom: 1.25rem;
+  line-height: 1.75;
+  color: var(--muted-foreground);
+}
+
+.prose ul,
+.prose ol {
+  margin-bottom: 1.25rem;
+  padding-left: 1.5rem;
+}
+
+.prose li {
+  margin-bottom: 0.5rem;
+  line-height: 1.6;
+  color: var(--muted-foreground);
+}
+
+.prose ul li {
+  list-style-type: disc;
+}
+
+.prose ol li {
+  list-style-type: decimal;
+}
+
+.prose strong {
+  font-weight: 600;
+  color: var(--foreground);
+}
+
+.prose em {
+  font-style: italic;
 }

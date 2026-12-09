@@ -3,8 +3,7 @@
 import { useState, useEffect, useCallback } from "react";
 import { useAuth } from "@/contexts/AuthContext";
 import ProtectedRoute from "@/components/ProtectedRoute";
-import Navbar from "@/components/Navbar";
-import Footer from "@/components/Footer";
+import AdminLayout from "@/components/admin/AdminLayout";
 import { DollarSign, Check, X, Search, Filter, ArrowLeft, Calendar, AlertCircle, Download, RefreshCw, Eye, MoreHorizontal } from "lucide-react";
 
 interface Purchase {
@@ -195,23 +194,13 @@ export default function AdminPaymentsPage() {
 
   return (
     <ProtectedRoute>
-      <div className="min-h-screen bg-gray-50 dark:bg-ios-gray-900">
-        <Navbar />
-        <div className="max-w-7xl mx-auto px-6 py-8 pt-24">
-          <div className="mb-8">
-            <div className="flex items-center gap-4 mb-4">
-              <a
-                href="/admin/dashboard"
-                className="p-2 bg-white dark:bg-ios-gray-800 rounded-lg hover:bg-gray-100 dark:hover:bg-ios-gray-700 transition-colors"
-              >
-                <ArrowLeft size={20} className="text-foreground" />
-              </a>
-              <div>
-                <h1 className="text-3xl font-bold text-foreground">Payment Management</h1>
-                <p className="text-foreground/60 mt-2">View, reconcile, and manage payment transactions</p>
-              </div>
-            </div>
+      <AdminLayout activeItem="payments">
+        <div className="mb-8">
+          <div>
+            <h1 className="text-2xl sm:text-3xl font-bold text-foreground">Payment Management</h1>
+            <p className="text-muted-foreground mt-1 text-sm">View, reconcile, and manage payment transactions</p>
           </div>
+        </div>
 
           {/* Stats Cards */}
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mb-8">
@@ -725,9 +714,7 @@ export default function AdminPaymentsPage() {
             </div>
           </div>
         )}
-
-        <Footer />
-      </div>
+      </AdminLayout>
     </ProtectedRoute>
   );
 }

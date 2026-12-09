@@ -18,7 +18,7 @@ export default function CTA() {
               {!loading && user ? `Ready to get back in the zone, ${user.firstName || user.email?.split('@')[0]}?` : "Ready to find your flow?"}
             </h2>
             
-            <p className="text-xl text-foreground/70 mb-10 max-w-2xl mx-auto leading-relaxed">
+            <p className="text-xl text-muted-foreground mb-10 max-w-2xl mx-auto leading-relaxed">
               {!loading && user 
                 ? "Your next breakthrough is just one session away. Join your focus community and boost your productivity today."
                 : "Join thousands of people who have transformed their focus with Actually Doing. Start your free trial today."}
@@ -27,8 +27,8 @@ export default function CTA() {
             <div className="flex flex-col sm:flex-row items-center justify-center gap-4 h-[60px]">
               {loading ? (
                 <>
-                  <div className="w-48 h-[60px] bg-foreground/5 animate-pulse rounded-2xl" />
-                  <div className="w-40 h-[60px] bg-foreground/5 animate-pulse rounded-2xl" />
+                  <div className="w-48 h-[60px] bg-secondary animate-pulse rounded-2xl" />
+                  <div className="w-40 h-[60px] bg-secondary animate-pulse rounded-2xl" />
                 </>
               ) : user ? (
                 <>
@@ -53,7 +53,7 @@ export default function CTA() {
               )}
             </div>
             
-            <p className="mt-6 text-sm text-foreground/50">
+            <p className="mt-6 text-sm text-muted-foreground">
               {!loading && user ? "Keep up the momentum • Your focus group is waiting" : "No credit card required • Cancel anytime"}
             </p>
           </div>

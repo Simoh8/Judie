@@ -3,8 +3,7 @@
 import { useState, useEffect, useCallback } from "react";
 import { useAuth } from "@/contexts/AuthContext";
 import ProtectedRoute from "@/components/ProtectedRoute";
-import Navbar from "@/components/Navbar";
-import Footer from "@/components/Footer";
+import AdminLayout from "@/components/admin/AdminLayout";
 import { Plus, Edit, Trash2, DollarSign, Clock, Users, Check, X, ArrowLeft } from "lucide-react";
 
 interface Package {
@@ -225,28 +224,22 @@ export default function AdminPackagesPage() {
 
   return (
     <ProtectedRoute>
-      <div className="min-h-screen bg-gray-50 dark:bg-ios-gray-900">
-        <Navbar />
-        <div className="max-w-7xl mx-auto px-6 py-8 pt-24">
-          <div className="mb-8">
-            <a href="/admin/dashboard" className="inline-flex items-center text-foreground/60 hover:text-foreground mb-4">
-              <ArrowLeft size={16} className="mr-2" />
-              Back to Dashboard
-            </a>
-            <div className="flex items-center justify-between">
-              <div>
-                <h1 className="text-3xl font-bold text-foreground">Package Management</h1>
-                <p className="text-foreground/60 mt-2">Create and manage pricing packages</p>
-              </div>
-              <button
-                onClick={() => { resetForm(); setShowModal(true); }}
-                className="flex items-center gap-2 btn-ios btn-primary"
-              >
-                <Plus size={20} />
-                Create Package
-              </button>
+      <AdminLayout activeItem="packages">
+        <div className="mb-8">
+          <div className="flex items-center justify-between">
+            <div>
+              <h1 className="text-2xl sm:text-3xl font-bold text-foreground">Package Management</h1>
+              <p className="text-muted-foreground mt-1 text-sm">Create and manage pricing packages</p>
             </div>
+            <button
+              onClick={() => { resetForm(); setShowModal(true); }}
+              className="flex items-center gap-2 btn-ios btn-primary"
+            >
+              <Plus size={20} />
+              Create Package
+            </button>
           </div>
+        </div>
 
           {loading ? (
             <div className="text-center py-12 text-foreground/60">Loading packages...</div>
@@ -546,9 +539,7 @@ export default function AdminPackagesPage() {
               </div>
             </div>
           )}
-        </div>
-        <Footer />
-      </div>
+      </AdminLayout>
     </ProtectedRoute>
   );
 }
