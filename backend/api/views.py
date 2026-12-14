@@ -1592,7 +1592,16 @@ class PurchaseViewSet(viewsets.ModelViewSet):
     def initiate_payment(self, request, pk=None):
         """Initiate Paystack payment for a purchase"""
         purchase = self.get_object()
-        
+
+        # If purchase is already completed, no payment needed (e.g., free packages)
+        if purchase.status == 'completed':
+            return Response({
+                'success': True,
+                'message': 'Purchase is already completed. No payment required.',
+                'paymentUrl': None,
+                'reference': purchase.paystack_reference
+            })
+
         if purchase.status != 'pending':
             return Response(
                 {'success': False, 'error': f'Purchase is not in pending status (current status: {purchase.status}). Payment can only be initiated for pending purchases.'},
