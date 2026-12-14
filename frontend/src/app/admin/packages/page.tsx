@@ -2,6 +2,7 @@
 
 import { useState, useEffect, useCallback } from "react";
 import { useAuth } from "@/contexts/AuthContext";
+import { useToast } from "@/contexts/ToastContext";
 import ProtectedRoute from "@/components/ProtectedRoute";
 import AdminLayout from "@/components/admin/AdminLayout";
 import { Plus, Edit, Trash2, DollarSign, Clock, Users, Check, X, ArrowLeft } from "lucide-react";
@@ -28,6 +29,7 @@ interface Package {
 
 export default function AdminPackagesPage() {
   const { user } = useAuth();
+  const { showSuccess, showError } = useToast();
   const [packages, setPackages] = useState<Package[]>([]);
   const [loading, setLoading] = useState(true);
   const [showModal, setShowModal] = useState(false);
@@ -92,12 +94,13 @@ export default function AdminPackagesPage() {
         setShowModal(false);
         resetForm();
         loadPackages();
+        showSuccess('Package created successfully');
       } else {
-        alert(data.error || 'Failed to create package');
+        showError(data.error || 'Failed to create package');
       }
     } catch (error) {
       console.error("Failed to create package:", error);
-      alert('Failed to create package');
+      showError('Failed to create package');
     }
   };
 
@@ -124,12 +127,13 @@ export default function AdminPackagesPage() {
         setEditingPackage(null);
         resetForm();
         loadPackages();
+        showSuccess('Package updated successfully');
       } else {
-        alert(data.error || 'Failed to update package');
+        showError(data.error || 'Failed to update package');
       }
     } catch (error) {
       console.error("Failed to update package:", error);
-      alert('Failed to update package');
+      showError('Failed to update package');
     }
   };
 
@@ -143,12 +147,13 @@ export default function AdminPackagesPage() {
       const data = await response.json();
       if (data.success) {
         loadPackages();
+        showSuccess('Package deleted successfully');
       } else {
-        alert(data.error || 'Failed to delete package');
+        showError(data.error || 'Failed to delete package');
       }
     } catch (error) {
       console.error("Failed to delete package:", error);
-      alert('Failed to delete package');
+      showError('Failed to delete package');
     }
   };
 

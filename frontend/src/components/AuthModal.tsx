@@ -3,6 +3,7 @@
 import { useState } from "react";
 import { X, Mail, Lock, User, Eye, EyeOff } from "lucide-react";
 import { useAuth } from "@/contexts/AuthContext";
+import { useToast } from "@/contexts/ToastContext";
 
 interface AuthModalProps {
   isOpen: boolean;
@@ -23,6 +24,7 @@ export default function AuthModal({
   const [error, setError] = useState("");
   const [loading, setLoading] = useState(false);
   const { login, signup } = useAuth();
+  const { showSuccess } = useToast();
 
   if (!isOpen) return null;
 
@@ -44,7 +46,7 @@ export default function AuthModal({
         const paymentSuccess = localStorage.getItem('payment_success');
         if (paymentSuccess === 'true') {
           localStorage.removeItem('payment_success');
-          alert('Payment completed successfully! Your package is now active.');
+          showSuccess('Payment completed successfully! Your package is now active.');
         }
         
         onClose();

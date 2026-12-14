@@ -2,6 +2,7 @@
 
 import { useState, useEffect, useCallback } from "react";
 import { useAuth } from "@/contexts/AuthContext";
+import { useToast } from "@/contexts/ToastContext";
 import ProtectedRoute from "@/components/ProtectedRoute";
 import AdminLayout from "@/components/admin/AdminLayout";
 import { DollarSign, Check, X, Search, Filter, ArrowLeft, Calendar, AlertCircle, Download, RefreshCw, Eye, MoreHorizontal } from "lucide-react";
@@ -46,6 +47,7 @@ interface Purchase {
 
 export default function AdminPaymentsPage() {
   const { user } = useAuth();
+  const { showSuccess, showError } = useToast();
   const [purchases, setPurchases] = useState<Purchase[]>([]);
   const [loading, setLoading] = useState(true);
   const [searchTerm, setSearchTerm] = useState('');
@@ -117,12 +119,13 @@ export default function AdminPaymentsPage() {
       if (data.success) {
         setShowReconcileModal(false);
         loadPurchases();
+        showSuccess('Payment reconciled successfully');
       } else {
-        alert(data.error || 'Failed to reconcile payment');
+        showError(data.error || 'Failed to reconcile payment');
       }
     } catch (error) {
       console.error("Failed to reconcile payment:", error);
-      alert('Failed to reconcile payment');
+      showError('Failed to reconcile payment');
     } finally {
       setProcessing(false);
     }
@@ -137,12 +140,13 @@ export default function AdminPaymentsPage() {
       const data = await response.json();
       if (data.success) {
         loadPurchases();
+        showSuccess('Invoice generated successfully');
       } else {
-        alert(data.error || 'Failed to generate invoice');
+        showError(data.error || 'Failed to generate invoice');
       }
     } catch (error) {
       console.error("Failed to generate invoice:", error);
-      alert('Failed to generate invoice');
+      showError('Failed to generate invoice');
     }
   };
 

@@ -4,6 +4,7 @@ import { useState, useEffect, useCallback } from "react";
 import { Check, Crown, Zap, Building2, ArrowRight, CreditCard, Loader2, AlertCircle } from "lucide-react";
 import CurrencySelector from "@/components/CurrencySelector";
 import { useAuth } from "@/contexts/AuthContext";
+import { useToast } from "@/contexts/ToastContext";
 import AuthModal from "@/components/AuthModal";
 
 interface Package {
@@ -32,6 +33,7 @@ interface Currency {
 
 export default function PricingPage() {
   const { user } = useAuth();
+  const { showSuccess, showError } = useToast();
   const [packages, setPackages] = useState<Package[]>([]);
   const [loading, setLoading] = useState(true);
   const [processingPurchase, setProcessingPurchase] = useState<string | null>(null);
@@ -132,7 +134,7 @@ export default function PricingPage() {
       
       if (purchaseData.success) {
         if (purchaseData.purchase && purchaseData.purchase.rawStatus === 'completed') {
-          alert('Package activated successfully!');
+          showSuccess('Package activated successfully!');
           window.location.href = '/profile';
           return;
         }
@@ -151,18 +153,18 @@ export default function PricingPage() {
             window.location.href = paymentData.paymentUrl;
           } else {
             // No payment URL needed (e.g., free package already completed)
-            alert('Package activated successfully!');
+            showSuccess('Package activated successfully!');
             window.location.href = '/profile';
           }
         } else {
-          alert(paymentData.error || 'Failed to initiate payment with Paystack. Please try again.');
+          showError(paymentData.error || 'Failed to initiate payment with Paystack. Please try again.');
         }
       } else {
-        alert(purchaseData.error || 'Failed to create purchase. Please try again.');
+        showError(purchaseData.error || 'Failed to create purchase. Please try again.');
       }
     } catch (error) {
       console.error("Purchase failed:", error);
-      alert('Purchase failed. Please try again.');
+      showError('Purchase failed. Please try again.');
     } finally {
       setProcessingPurchase(null);
     }

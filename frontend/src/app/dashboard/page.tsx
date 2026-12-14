@@ -2,6 +2,7 @@
 
 import { useEffect, useState, useCallback } from "react";
 import { useAuth } from "@/contexts/AuthContext";
+import { useToast } from "@/contexts/ToastContext";
 import { useSessionStore } from "@/stores/sessionStore";
 import { useUserStore } from "@/stores/userStore";
 import { Session } from "@/lib/types";
@@ -20,6 +21,7 @@ interface ExtendedSession extends Session {
 
 export default function Dashboard() {
   const { user, token } = useAuth();
+  const { showSuccess, showError } = useToast();
   const { sessions, loading, loadUserBookedSessions } = useSessionStore();
   const { updateUser, getUserSessions, setUser } = useUserStore();
   const [upcomingSessions, setUpcomingSessions] = useState<Session[]>([]);
@@ -153,12 +155,13 @@ export default function Dashboard() {
           promises.push(loadUserBookedSessions(user.id));
         }
         await Promise.all(promises);
+        showSuccess('Lead request submitted successfully');
       } else {
-        alert(data.error || 'Failed to request to lead');
+        showError(data.error || 'Failed to request to lead');
       }
     } catch (error) {
       console.error("Failed to request to lead:", error);
-      alert('Failed to request to lead');
+      showError('Failed to request to lead');
     } finally {
       setLoadingSessionId(null);
     }

@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import "./globals.css";
 import { AuthProvider } from "@/contexts/AuthContext";
+import { ToastProvider } from "@/contexts/ToastContext";
 import { ThemeProvider } from "@/components/ThemeProvider";
 import FaviconHead from "@/components/FaviconHead";
 import Navbar from "@/components/Navbar";
@@ -32,14 +33,16 @@ export default function RootLayout({
           enableSystem
           disableTransitionOnChange
         >
-          <AuthProvider>
-            <FaviconHead />
-            <Navbar />
-            <main className="min-h-screen pt-20">
-              {children}
-            </main>
-            <Footer />
-          </AuthProvider>
+          <ToastProvider>
+            <AuthProvider>
+              <FaviconHead />
+              <Navbar />
+              <main className="min-h-screen pt-20">
+                {children}
+              </main>
+              <Footer />
+            </AuthProvider>
+          </ToastProvider>
         </ThemeProvider>
       </body>
     </html>

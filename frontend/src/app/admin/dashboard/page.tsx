@@ -2,6 +2,7 @@
 
 import { useState, useEffect, useCallback } from "react";
 import { useAuth } from "@/contexts/AuthContext";
+import { useToast } from "@/contexts/ToastContext";
 import { useSessionStore } from "@/stores/sessionStore";
 import ProtectedRoute from "@/components/ProtectedRoute";
 import AdminLayout from "@/components/admin/AdminLayout";
@@ -13,6 +14,7 @@ import { Users, Calendar, Clock, TrendingUp, Activity } from "lucide-react";
 
 export default function AdminDashboardPage() {
   const { user } = useAuth();
+  const { showSuccess, showError } = useToast();
   const { getStats } = useSessionStore();
   const [stats, setStats] = useState<any>(null);
   const [loading, setLoading] = useState(true);
@@ -60,12 +62,13 @@ export default function AdminDashboardPage() {
       const data = await response.json();
       if (data.success) {
         loadLeadRequests();
+        showSuccess('Request approved successfully');
       } else {
-        alert(data.error || 'Failed to approve request');
+        showError(data.error || 'Failed to approve request');
       }
     } catch (error) {
       console.error("Failed to approve request:", error);
-      alert('Failed to approve request');
+      showError('Failed to approve request');
     }
   };
 
@@ -77,12 +80,13 @@ export default function AdminDashboardPage() {
       const data = await response.json();
       if (data.success) {
         loadLeadRequests();
+        showSuccess('Request rejected successfully');
       } else {
-        alert(data.error || 'Failed to reject request');
+        showError(data.error || 'Failed to reject request');
       }
     } catch (error) {
       console.error("Failed to reject request:", error);
-      alert('Failed to reject request');
+      showError('Failed to reject request');
     }
   };
 
