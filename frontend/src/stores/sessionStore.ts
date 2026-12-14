@@ -10,7 +10,7 @@ interface SessionStore {
   statusFilter: string;
   typeFilter: string;
   bookedSessionIds: Set<string>;
-  
+
   // Actions
   loadSessions: (silent?: boolean, includePast?: boolean) => Promise<void>;
   loadUserBookedSessions: (userId: string) => Promise<void>;
@@ -20,9 +20,9 @@ interface SessionStore {
   startSession: (id: string) => Promise<void>;
   endSession: (id: string) => Promise<void>;
   regenerateZoom: (id: string) => Promise<void>;
-  bookSession: (id: string, userId: string) => Promise<void>;
-  cancelBooking: (id: string, userId: string) => Promise<void>;
-  leaveSession: (id: string, userId: string) => Promise<void>;
+  bookSession: (id: string, userId: string) => Promise<any>;
+  cancelBooking: (id: string, userId: string) => Promise<any>;
+  leaveSession: (id: string, userId: string) => Promise<any>;
   setSearchTerm: (term: string) => void;
   setStatusFilter: (filter: string) => void;
   setTypeFilter: (filter: string) => void;
@@ -182,7 +182,7 @@ export const useSessionStore = create<SessionStore>((set, get) => ({
     }
   },
 
-  bookSession: async (id: string, userId: string) => {
+  bookSession: async (id: string, userId: string): Promise<any> => {
     try {
       const response = await api.bookSession(id, userId);
       if (response.success || response.error === 'Already booked') {
@@ -220,7 +220,7 @@ export const useSessionStore = create<SessionStore>((set, get) => ({
     }
   },
 
-  cancelBooking: async (id: string, userId: string) => {
+  cancelBooking: async (id: string, userId: string): Promise<any> => {
     try {
       const response = await api.cancelBooking(id, userId);
       if (response.success) {
@@ -258,7 +258,7 @@ export const useSessionStore = create<SessionStore>((set, get) => ({
     }
   },
 
-  leaveSession: async (id: string, userId: string) => {
+  leaveSession: async (id: string, userId: string): Promise<any> => {
     try {
       const response = await fetch(`/api/sessions/${id}/leave-session`, {
         method: 'POST',
