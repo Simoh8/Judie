@@ -38,7 +38,7 @@ function ResetPasswordContent() {
         if (response.ok && data.valid) {
           setTokenValid(true);
         } else {
-          setError("Invalid or expired reset token");
+          setError("This reset link is invalid or has expired. This can happen if you requested a new password reset after this link was sent. Please request a new reset link.");
         }
       } catch {
         setError("Failed to verify reset token");

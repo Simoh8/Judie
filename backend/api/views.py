@@ -290,6 +290,9 @@ class ForgotPasswordView(APIView):
         reset_token_expires = timezone.now() + timedelta(hours=1)
         
         # Save token to user
+        import logging
+        logger = logging.getLogger(__name__)
+        logger.info(f"Password reset token generated for {email}: {reset_token[:8]}... (expires at {reset_token_expires})")
         user.password_reset_token = reset_token
         user.password_reset_token_expires = reset_token_expires
         user.save()
@@ -386,12 +389,18 @@ class VerifyResetTokenView(APIView):
                 password_reset_token=token,
                 password_reset_token_expires__gt=timezone.now()
             )
+            import logging
+            logger = logging.getLogger(__name__)
+            logger.info(f"Password reset token verified successfully for {user.email}")
             return Response({
                 'success': True,
                 'valid': True,
                 'email': user.email
             })
         except User.DoesNotExist:
+            import logging
+            logger = logging.getLogger(__name__)
+            logger.warning(f"Password reset token verification failed: token {token[:8] if token else 'None'}... not found or expired")
             return Response({
                 'success': True,
                 'valid': False
@@ -1534,8 +1543,9 @@ class PurchaseViewSet(viewsets.ModelViewSet):
         if 'currency' not in serializer.validated_data or not serializer.validated_data['currency']:
             serializer.validated_data['currency'] = 'USD'
         
-        # Auto-complete free packages or active trial activations
-        if package.price == 0 or serializer.validated_data.get('amount') == 0 or (package.trial_days and package.trial_days > 0):
+        # Auto-complete only truly free packages (price == 0)
+        # Trial packages (trial_days > 0) remain pending to allow payment initiation
+        if package.price == 0 or serializer.validated_data.get('amount') == 0:
             serializer.validated_data['status'] = 'completed'
 
         # Calculate validity period based on trial days or package duration
@@ -1585,7 +1595,7 @@ class PurchaseViewSet(viewsets.ModelViewSet):
         
         if purchase.status != 'pending':
             return Response(
-                {'success': False, 'error': 'Purchase is not in pending status'},
+                {'success': False, 'error': f'Purchase is not in pending status (current status: {purchase.status}). Payment can only be initiated for pending purchases.'},
                 status=status.HTTP_400_BAD_REQUEST
             )
         
