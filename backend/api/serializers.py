@@ -177,6 +177,7 @@ class PurchaseSerializer(serializers.ModelSerializer):
     package = PackageSerializer(read_only=True)
     user = UserSerializer(read_only=True)
     status = serializers.CharField(source='get_status_display', read_only=True)
+    rawStatus = serializers.CharField(source='status', read_only=True)
     paymentMethod = serializers.CharField(source='get_payment_method_display', read_only=True)
     reconciliationStatus = serializers.CharField(source='get_reconciliation_status_display', read_only=True)
     paystackReference = serializers.CharField(source='paystack_reference', read_only=True)
@@ -196,7 +197,7 @@ class PurchaseSerializer(serializers.ModelSerializer):
 
     class Meta:
         model = Purchase
-        fields = ['id', 'package', 'user', 'status', 'amount', 'currency',
+        fields = ['id', 'package', 'user', 'status', 'rawStatus', 'amount', 'currency',
                   'paymentMethod', 'paymentDate', 'invoiceNumber', 'receiptUrl',
                   'reconciliationStatus', 'adminNotes', 'reconciledBy', 'reconciledAt',
                   'paystackReference', 'paystackTransactionId', 'sessionsUsed',

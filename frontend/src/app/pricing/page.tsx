@@ -131,7 +131,7 @@ export default function PricingPage() {
       const purchaseData = await purchaseResponse.json();
       
       if (purchaseData.success) {
-        if (purchaseData.purchase && purchaseData.purchase.status === 'completed') {
+        if (purchaseData.purchase && purchaseData.purchase.rawStatus === 'completed') {
           alert('Package activated successfully!');
           window.location.href = '/profile';
           return;
@@ -144,10 +144,16 @@ export default function PricingPage() {
         });
 
         const paymentData = await paymentResponse.json();
-        
-        if (paymentData.success && paymentData.paymentUrl) {
-          // Redirect to Paystack checkout page
-          window.location.href = paymentData.paymentUrl;
+
+        if (paymentData.success) {
+          if (paymentData.paymentUrl) {
+            // Redirect to Paystack checkout page
+            window.location.href = paymentData.paymentUrl;
+          } else {
+            // No payment URL needed (e.g., free package already completed)
+            alert('Package activated successfully!');
+            window.location.href = '/profile';
+          }
         } else {
           alert(paymentData.error || 'Failed to initiate payment with Paystack. Please try again.');
         }
