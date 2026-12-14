@@ -4,6 +4,7 @@ import { useState } from "react";
 import { useAuth } from "@/contexts/AuthContext";
 import { useSessionStore } from "@/stores/sessionStore";
 import { useUserStore } from "@/stores/userStore";
+import { useToast } from "@/contexts/ToastContext";
 import { Session } from "@/lib/types";
 import { api } from "@/lib/api";
 import { Calendar, Clock, Users, X, Star, Video, Copy, Check, Crown } from "lucide-react";
@@ -46,6 +47,7 @@ export default function SessionCard({
   const { user } = useAuth();
   const { bookSession, cancelBooking, leaveSession } = useSessionStore();
   const { updateUser, setUser } = useUserStore();
+  const { showSuccess, showError, showInfo } = useToast();
   const [internalLoading, setInternalLoading] = useState(false);
   const [copiedMeetingId, setCopiedMeetingId] = useState<string | null>(null);
   const [showLeaveDialog, setShowLeaveDialog] = useState(false);
@@ -76,21 +78,36 @@ export default function SessionCard({
     if (!user?.id || isLoading) return;
 
     setLoading(true);
-    // Optimistic UI updates
-    (session as any).isBooked = true;
-    if (user && typeof user.sessionsJoined === 'number') {
-      setUser({ ...user, sessionsJoined: user.sessionsJoined + 1 });
-    }
 
     try {
-      await bookSession(session.id, user.id);
+      const response = await bookSession(session.id, user.id);
+
+      // Check if booking was successful
+      if (response.success) {
+        // Optimistic UI updates on success
+        (session as any).isBooked = true;
+        if (user && typeof user.sessionsJoined === 'number') {
+          setUser({ ...user, sessionsJoined: user.sessionsJoined + 1 });
+        }
+        showSuccess('Successfully joined session!');
+      } else if ((response as any).error === 'Already booked') {
+        // Already booked - show info message
+        showInfo('You are already booked for this session');
+        // Update UI to reflect booked state without incrementing sessionsJoined
+        (session as any).isBooked = true;
+        if (onSessionAction) {
+          onSessionAction('joined', session.id);
+        }
+        return;
+      } else {
+        // Show error and revert
+        console.error("Failed to join session:", (response as any).error);
+        showError((response as any).error || 'Failed to join session');
+      }
     } catch (error) {
       // Revert on failure
-      (session as any).isBooked = false;
-      if (user && typeof user.sessionsJoined === 'number') {
-        setUser({ ...user, sessionsJoined: Math.max(0, user.sessionsJoined - 1) });
-      }
       console.error("Failed to join session:", error);
+      showError('Failed to join session. Please try again.');
     } finally {
       setLoading(false);
     }
@@ -118,10 +135,22 @@ export default function SessionCard({
     }
 
     try {
+      let response;
       if (session.isOngoing || session.status === 'live') {
-        await leaveSession(session.id, user.id);
+        response = await leaveSession(session.id, user.id);
       } else {
-        await cancelBooking(session.id, user.id);
+        response = await cancelBooking(session.id, user.id);
+      }
+
+      if (response.success) {
+        showSuccess(session.isOngoing || session.status === 'live' ? 'Successfully left session' : 'Successfully cancelled booking');
+      } else {
+        // Revert on failure
+        (session as any).isBooked = true;
+        if (user && typeof user.sessionsJoined === 'number' && !session.isOngoing && session.status !== 'live') {
+          setUser({ ...user, sessionsJoined: user.sessionsJoined + 1 });
+        }
+        showError(response.error || 'Failed to leave session. Please try again.');
       }
     } catch (error) {
       // Revert on failure
@@ -130,6 +159,7 @@ export default function SessionCard({
         setUser({ ...user, sessionsJoined: user.sessionsJoined + 1 });
       }
       console.error("Failed to leave session:", error);
+      showError('Failed to leave session. Please try again.');
     } finally {
       setLoading(false);
     }

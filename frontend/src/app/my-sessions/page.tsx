@@ -91,9 +91,11 @@ export default function MySessions() {
     if (action === 'left') {
       // Immediately remove from sessions list
       setSessions(prev => prev.filter(s => s.id !== sessionId));
+    } else if (action === 'joined') {
+      // Refetch to get the updated session data
+      fetchSessions();
     }
     // Background refetch to sync real server state
-    fetchSessions();
     refreshUserData();
   }, [fetchSessions, refreshUserData]);
 

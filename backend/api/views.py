@@ -504,13 +504,15 @@ class SessionViewSet(viewsets.ModelViewSet):
                 status=status.HTTP_404_NOT_FOUND
             )
 
-        # Check subscription limits before booking
-        has_availability, availability_message = SubscriptionService.check_session_availability(user)
-        if not has_availability:
-            return Response(
-                {'success': False, 'error': availability_message},
-                status=status.HTTP_403_FORBIDDEN
-            )
+        # Skip subscription check for admin/staff users
+        if not user.is_staff and not user.is_superuser:
+            # Check subscription limits before booking
+            has_availability, availability_message = SubscriptionService.check_session_availability(user)
+            if not has_availability:
+                return Response(
+                    {'success': False, 'error': availability_message},
+                    status=status.HTTP_403_FORBIDDEN
+                )
 
         # Lock the session row to prevent race conditions
         session = Session.objects.select_for_update().get(pk=session.pk)

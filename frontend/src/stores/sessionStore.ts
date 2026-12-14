@@ -209,11 +209,14 @@ export const useSessionStore = create<SessionStore>((set, get) => ({
         });
         // Background silent sync
         get().loadSessions(true);
+        return response;
       } else {
         set({ error: 'Failed to book session' });
+        return response;
       }
     } catch (error) {
       set({ error: 'Failed to book session' });
+      return { success: false, error: 'Failed to book session' };
     }
   },
 
@@ -244,11 +247,14 @@ export const useSessionStore = create<SessionStore>((set, get) => ({
         });
         // Background silent sync
         get().loadSessions(true);
+        return response;
       } else {
         set({ error: 'Failed to cancel booking' });
+        return response;
       }
     } catch (error) {
       set({ error: 'Failed to cancel booking' });
+      return { success: false, error: 'Failed to cancel booking' };
     }
   },
 
@@ -260,7 +266,7 @@ export const useSessionStore = create<SessionStore>((set, get) => ({
         body: JSON.stringify({ user_id: userId }),
       });
       const data = await response.json();
-      
+
       if (data.success) {
         const updatedApiSession = data.session;
         set((state) => {
@@ -285,11 +291,14 @@ export const useSessionStore = create<SessionStore>((set, get) => ({
         });
         // Background silent sync
         get().loadSessions(true);
+        return data;
       } else {
         set({ error: 'Failed to leave session' });
+        return data;
       }
     } catch (error) {
       set({ error: 'Failed to leave session' });
+      return { success: false, error: 'Failed to leave session' };
     }
   },
 
