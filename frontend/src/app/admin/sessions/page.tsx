@@ -7,7 +7,7 @@ import { Session } from "@/lib/types";
 import ProtectedRoute from "@/components/ProtectedRoute";
 import AdminLayout from "@/components/admin/AdminLayout";
 import SessionForm from "@/components/SessionForm";
-import { Plus, Search, Filter, Play, Square, Users, Calendar, Clock, Trash2, Edit, Eye, Video, RefreshCw, RotateCcw, X } from "lucide-react";
+import { Plus, Search, Filter, Play, Square, Users, Calendar, Clock, Trash2, Edit, Eye, Video, RefreshCw, RotateCcw, X, Copy, Check } from "lucide-react";
 
 // Extend Session type with ongoing session properties
 interface ExtendedSession extends Session {
@@ -44,6 +44,7 @@ export default function AdminSessionsPage() {
   const [showParticipants, setShowParticipants] = useState(false);
   const [participants, setParticipants] = useState<any[]>([]);
   const [includePastSessions, setIncludePastSessions] = useState(true);
+  const [copiedField, setCopiedField] = useState<string | null>(null);
 
   const isAdmin = user?.isStaff;
 
@@ -159,6 +160,12 @@ export default function AdminSessionsPage() {
       hour: "2-digit",
       minute: "2-digit",
     });
+  };
+
+  const copyToClipboard = (text: string, fieldName: string) => {
+    navigator.clipboard.writeText(text);
+    setCopiedField(fieldName);
+    setTimeout(() => setCopiedField(null), 2000);
   };
 
   if (!isAdmin) {
@@ -322,6 +329,74 @@ export default function AdminSessionsPage() {
                             </div>
                           )}
                         </div>
+                        {extendedSession.zoomJoinUrl && (
+                          <div className="mt-4 p-3 bg-blue-50 dark:bg-blue-900/20 rounded-lg space-y-2">
+                            <div className="flex items-center gap-2 text-sm font-medium text-blue-700 dark:text-blue-300">
+                              <Video size={16} />
+                              <span>Zoom Meeting Details</span>
+                            </div>
+                            <div className="space-y-2 text-xs text-foreground/70">
+                              <div className="flex items-center justify-between">
+                                <span>Join URL:</span>
+                                <div className="flex items-center gap-2">
+                                  <a href={extendedSession.zoomJoinUrl} target="_blank" rel="noopener noreferrer" className="text-blue-600 dark:text-blue-400 hover:underline truncate max-w-[200px]">
+                                    {extendedSession.zoomJoinUrl}
+                                  </a>
+                                  <button
+                                    onClick={() => copyToClipboard(extendedSession.zoomJoinUrl || '', 'joinUrl')}
+                                    className="p-1 hover:bg-blue-100 dark:hover:bg-blue-900/30 rounded"
+                                    title="Copy Join URL"
+                                  >
+                                    {copiedField === 'joinUrl' ? <Check size={12} className="text-green-600" /> : <Copy size={12} />}
+                                  </button>
+                                </div>
+                              </div>
+                              <div className="flex items-center justify-between">
+                                <span>Meeting ID:</span>
+                                <div className="flex items-center gap-2">
+                                  <span>{extendedSession.zoomMeetingId}</span>
+                                  <button
+                                    onClick={() => copyToClipboard(extendedSession.zoomMeetingId || '', 'meetingId')}
+                                    className="p-1 hover:bg-blue-100 dark:hover:bg-blue-900/30 rounded"
+                                    title="Copy Meeting ID"
+                                  >
+                                    {copiedField === 'meetingId' ? <Check size={12} className="text-green-600" /> : <Copy size={12} />}
+                                  </button>
+                                </div>
+                              </div>
+                              <div className="flex items-center justify-between">
+                                <span>Password:</span>
+                                <div className="flex items-center gap-2">
+                                  <span>{extendedSession.zoomPassword}</span>
+                                  <button
+                                    onClick={() => copyToClipboard(extendedSession.zoomPassword || '', 'password')}
+                                    className="p-1 hover:bg-blue-100 dark:hover:bg-blue-900/30 rounded"
+                                    title="Copy Password"
+                                  >
+                                    {copiedField === 'password' ? <Check size={12} className="text-green-600" /> : <Copy size={12} />}
+                                  </button>
+                                </div>
+                              </div>
+                              {extendedSession.zoomStartUrl && (
+                                <div className="flex items-center justify-between">
+                                  <span>Start URL:</span>
+                                  <div className="flex items-center gap-2">
+                                    <a href={extendedSession.zoomStartUrl} target="_blank" rel="noopener noreferrer" className="text-blue-600 dark:text-blue-400 hover:underline truncate max-w-[200px]">
+                                      {extendedSession.zoomStartUrl}
+                                    </a>
+                                    <button
+                                      onClick={() => copyToClipboard(extendedSession.zoomStartUrl || '', 'startUrl')}
+                                      className="p-1 hover:bg-blue-100 dark:hover:bg-blue-900/30 rounded"
+                                      title="Copy Start URL"
+                                    >
+                                      {copiedField === 'startUrl' ? <Check size={12} className="text-green-600" /> : <Copy size={12} />}
+                                    </button>
+                                  </div>
+                                </div>
+                              )}
+                            </div>
+                          </div>
+                        )}
                       </div>
                       <div className="flex items-center gap-2">
                         <button
