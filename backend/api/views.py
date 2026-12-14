@@ -1530,19 +1530,36 @@ class PurchaseViewSet(viewsets.ModelViewSet):
     def create(self, request, *args, **kwargs):
         serializer = self.get_serializer(data=request.data)
         serializer.is_valid(raise_exception=True)
-        
+
         # Get package details
         package = serializer.validated_data['package']
         user = serializer.validated_data['user']
-        
+
+        # Check if user already has an active subscription to this package
+        existing_purchase = Purchase.objects.filter(
+            user=user,
+            package=package,
+            status='completed',
+            valid_until__gte=timezone.now()
+        ).first()
+
+        if existing_purchase:
+            return Response(
+                {
+                    'success': False,
+                    'error': f'You already have an active subscription to {package.name}. Your subscription is valid until {existing_purchase.valid_until.strftime("%B %d, %Y")}.'
+                },
+                status=status.HTTP_400_BAD_REQUEST
+            )
+
         # Set amount from package price if not provided
         if 'amount' not in serializer.validated_data or not serializer.validated_data['amount']:
             serializer.validated_data['amount'] = package.price
-        
+
         # Set default currency if not provided
         if 'currency' not in serializer.validated_data or not serializer.validated_data['currency']:
             serializer.validated_data['currency'] = 'USD'
-        
+
         # Auto-complete only truly free packages (price == 0)
         # Trial packages (trial_days > 0) remain pending to allow payment initiation
         if package.price == 0 or serializer.validated_data.get('amount') == 0:

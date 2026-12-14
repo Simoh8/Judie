@@ -42,11 +42,15 @@ export default function PricingPage() {
   const [selectedCurrency, setSelectedCurrency] = useState<string>("USD");
   const [exchangeRate, setExchangeRate] = useState<number>(1);
   const [currencySymbol, setCurrencySymbol] = useState<string>("$");
+  const [activePurchases, setActivePurchases] = useState<any[]>([]);
 
   useEffect(() => {
     loadPackages();
     loadCurrencyData();
-  }, []);
+    if (user) {
+      loadActivePurchases();
+    }
+  }, [user]);
 
   const loadCurrencyData = async () => {
     try {
@@ -100,6 +104,39 @@ export default function PricingPage() {
     }
   };
 
+  const loadActivePurchases = async () => {
+    try {
+      const response = await fetch('/api/purchases?user');
+      const data = await response.json();
+      if (data.success && data.purchases) {
+        // Filter for completed purchases that are still valid
+        const now = new Date();
+        const active = data.purchases.filter((p: any) =>
+          p.rawStatus === 'completed' && new Date(p.validUntil) > now
+        );
+        setActivePurchases(active);
+      }
+    } catch (error) {
+      console.error("Failed to load active purchases:", error);
+    }
+  };
+
+  const isPackageActive = (packageId: string) => {
+    return activePurchases.some((p: any) => p.package.id === packageId);
+  };
+
+  const getActivePackageExpiry = (packageId: string) => {
+    const purchase = activePurchases.find((p: any) => p.package.id === packageId);
+    if (purchase) {
+      return new Date(purchase.validUntil).toLocaleDateString('en-US', {
+        year: 'numeric',
+        month: 'long',
+        day: 'numeric'
+      });
+    }
+    return null;
+  };
+
   const handlePurchase = useCallback(async (packageId: string) => {
     if (!user) {
       if (typeof window !== "undefined") {
@@ -107,6 +144,13 @@ export default function PricingPage() {
       }
       setPendingPackageId(packageId);
       setIsAuthModalOpen(true);
+      return;
+    }
+
+    // Check if package is already active
+    if (isPackageActive(packageId)) {
+      const expiry = getActivePackageExpiry(packageId);
+      showError(`You already have an active subscription to this package. It expires on ${expiry}.`);
       return;
     }
 
@@ -168,7 +212,7 @@ export default function PricingPage() {
     } finally {
       setProcessingPurchase(null);
     }
-  }, [user]);
+  }, [user, activePurchases]);
 
   useEffect(() => {
     if (typeof window !== "undefined") {
@@ -218,6 +262,7 @@ export default function PricingPage() {
 
   const getCtaText = (pkg: Package) => {
     if (!user) return "Sign Up to Purchase";
+    if (isPackageActive(pkg.id)) return "Currently Active";
     if (pkg.price === 0) return "Get Started Free";
     return "Purchase Package";
   };
@@ -277,6 +322,12 @@ export default function PricingPage() {
                         Most Popular
                       </div>
                     )}
+                    {isPackageActive(pkg.id) && (
+                      <div className="absolute -top-3 right-4 bg-green-500 text-white px-3 py-1 rounded-full text-xs font-medium flex items-center gap-1">
+                        <Check size={12} />
+                        Active
+                      </div>
+                    )}
                     <div className="w-16 h-16 rounded-full bg-ios-blue/10 flex items-center justify-center mb-6">
                       <Icon size={32} className="text-ios-blue" />
                     </div>
@@ -330,19 +381,24 @@ export default function PricingPage() {
                     </ul>
                     
                     <button
-                      onClick={() => handlePurchase(pkg.id)}
-                      disabled={processingPurchase === pkg.id}
+                      onClick={() => !isPackageActive(pkg.id) && handlePurchase(pkg.id)}
+                      disabled={processingPurchase === pkg.id || isPackageActive(pkg.id)}
                       className={`w-full py-3 rounded-xl font-medium transition-colors flex items-center justify-center gap-2 ${
                         pkg.isFeatured
                           ? "btn-ios btn-primary"
                           : "bg-ios-gray-100 dark:bg-ios-gray-800 text-foreground hover:bg-ios-gray-200 dark:hover:bg-ios-gray-700"
-                      } ${processingPurchase === pkg.id ? 'opacity-50 cursor-not-allowed' : ''}`}
+                      } ${processingPurchase === pkg.id || isPackageActive(pkg.id) ? 'opacity-50 cursor-not-allowed' : ''}`}
                     >
                       {processingPurchase === pkg.id ? (
                         <>
                           <Loader2 size={20} className="animate-spin" />
                           Processing...
                         </>
+                      ) : isPackageActive(pkg.id) ? (
+                        <>
+                          {getCtaText(pkg)}
+                          <AlertCircle size={20} />
+        </>
                       ) : (
                         <>
                           {getCtaText(pkg)}
@@ -350,6 +406,11 @@ export default function PricingPage() {
                         </>
                       )}
                     </button>
+                    {isPackageActive(pkg.id) && (
+                      <p className="text-center text-xs text-muted-foreground mt-3">
+                        Valid until {getActivePackageExpiry(pkg.id)}
+                      </p>
+                    )}
                   </div>
                 );
               })}

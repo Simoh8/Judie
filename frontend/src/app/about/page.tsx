@@ -6,8 +6,6 @@ import {
   Brain,
   Users,
   Zap,
-  Globe,
-  Award,
   ArrowRight,
   Quote,
 } from "lucide-react";
@@ -17,7 +15,7 @@ const values = [
     icon: Brain,
     title: "Science-first",
     description:
-      "Everything we build is rooted in neuroscience. Body doubling has measurable effects on focus — we didn't invent it, we perfected it.",
+      "Everything we build is rooted in neuroscience. Body doubling has measurable effects on focus — we learned this from research and from watching our community thrive together.",
     color: "text-ios-blue",
     bg: "bg-ios-blue/10",
   },
@@ -33,7 +31,7 @@ const values = [
     icon: Users,
     title: "Community-driven",
     description:
-      "Our members shape everything from session formats to facilitation style. The community is the product — we just build the space.",
+      "We started as friends helping friends. That spirit remains — our community shapes everything from session formats to facilitation style. The community is the product — we just build the space.",
     color: "text-ios-green",
     bg: "bg-ios-green/10",
   },
@@ -51,7 +49,7 @@ const team = [
   {
     name: "Judie Sharlet",
     role: "Founder",
-    bio: "Cognitive neuroscientist with a decade of research into attention disorders. Built Actually Doing after seeing how body doubling transformed her own ADHD patients.",
+    bio: "Cognitive neuroscientist with a decade of research into attention disorders. Started Actually Doing as a WhatsApp group for friends who needed focus support, and watched it grow into something that could help so many more people.",
     initials: "JS",
     gradient: "from-ios-blue to-purple-500",
   },
@@ -65,18 +63,18 @@ const team = [
 ];
 
 const milestones = [
-  { year: "2021", event: "Actually Doing founded after a 12-person body-doubling experiment on Zoom." },
-  { year: "2022", event: "Launched beta to 500 users. Waited lists opened within days." },
-  { year: "2023", event: "Crossed 10,000 members and 500,000 focus hours completed." },
-  { year: "2024", event: "Introduced expert-facilitated deep-work marathons and team plans." },
-  { year: "2025", event: "50,000 active members. 2 million+ focus hours and counting." },
+  { year: "2021", event: "Started as a small WhatsApp group of friends helping each other stay focused through body doubling." },
+  { year: "2022", event: "The group grew organically as friends invited friends. We realized this could help so many more people." },
+  { year: "2023", event: "Built Actually Doing to bring structured, facilitated body doubling sessions to a wider community." },
+  { year: "2024", event: "Introduced expert-facilitated deep-work marathons and team plans based on community feedback." },
+  { year: "2025", event: "Continuing to grow and evolve based on what our community tells us they need." },
 ];
 
 const stats = [
-  { value: "50k+", label: "Active Members", color: "text-ios-blue" },
-  { value: "2M+", label: "Focus Hours Logged", color: "text-ios-green" },
-  { value: "94%", label: "Members feel more productive", color: "text-ios-orange" },
-  { value: "4.9★", label: "Average session rating", color: "text-purple-500" },
+  { value: "Community", label: "First Approach", color: "text-ios-blue" },
+  { value: "Science", label: "Backed Methods", color: "text-ios-green" },
+  { value: "Real", label: "Human Connections", color: "text-ios-orange" },
+  { value: "Daily", label: "Focus Sessions", color: "text-purple-500" },
 ];
 
 export default function AboutPage() {
@@ -93,14 +91,12 @@ export default function AboutPage() {
             Our story
           </span>
           <h1 className="text-5xl md:text-7xl font-bold tracking-tight mb-6 text-foreground">
-            We believe in
+            It all started in a
             <br />
-            <span className="text-ios-blue">focused humans.</span>
+            <span className="text-ios-blue">WhatsApp group.</span>
           </h1>
           <p className="text-xl md:text-2xl text-foreground/70 max-w-3xl mx-auto leading-relaxed">
-            Actually Doing was built for people who know they&apos;re capable of great
-            work — but keep getting in their own way. We exist to change that,
-            one session at a time.
+            Actually Doing began as a simple idea among friends helping each other stay focused through body doubling. No marketing, no hype — just real people supporting each other to do their best work.
           </p>
         </div>
       </section>
@@ -115,10 +111,10 @@ export default function AboutPage() {
                 className="card-ios text-center animate-slide-up"
                 style={{ animationDelay: `${i * 0.1}s` }}
               >
-                <div className={`text-4xl md:text-5xl font-bold mb-2 ${stat.color}`}>
+                <div className={`text-2xl md:text-3xl font-bold mb-2 ${stat.color}`}>
                   {stat.value}
                 </div>
-                <div className="text-sm text-muted-foreground">{stat.label}</div>
+                <div className="text-xs text-muted-foreground">{stat.label}</div>
               </div>
             ))}
           </div>
@@ -133,9 +129,7 @@ export default function AboutPage() {
             <div className="relative z-10">
               <Quote size={48} className="text-primary/30 mb-6" />
               <blockquote className="text-2xl md:text-3xl font-semibold text-foreground leading-relaxed mb-8">
-                &ldquo;The hardest part of any task isn&apos;t the work itself — it&apos;s
-                getting started and staying present. Actually Doing exists to solve
-                exactly that.&rdquo;
+                &ldquo;What started as friends helping each other stay focused in a WhatsApp group has become something much bigger — but the heart remains the same: real people supporting each other to do their best work.&rdquo;
               </blockquote>
               <div className="flex items-center gap-4">
                 <div className="w-14 h-14 rounded-full bg-gradient-to-br from-primary to-purple-500 flex items-center justify-center text-white font-bold text-lg">
@@ -159,7 +153,7 @@ export default function AboutPage() {
               What we stand for
             </h2>
             <p className="text-xl text-muted-foreground max-w-2xl mx-auto">
-              Four beliefs that shape every decision we make
+              The values that guided us from a WhatsApp group to where we are today
             </p>
           </div>
 
@@ -190,7 +184,7 @@ export default function AboutPage() {
             <h2 className="text-4xl md:text-5xl font-bold mb-4 text-foreground">
               How we got here
             </h2>
-            <p className="text-xl text-muted-foreground">From a Zoom experiment to a global focus community</p>
+            <p className="text-xl text-muted-foreground">From a WhatsApp group to a focused community</p>
           </div>
 
           <div className="relative">
@@ -229,7 +223,7 @@ export default function AboutPage() {
               Meet the team
             </h2>
             <p className="text-xl text-muted-foreground max-w-2xl mx-auto">
-              A small, passionate crew obsessed with helping people do their best work
+              A small team building on what started as friends helping friends
             </p>
           </div>
 
@@ -254,23 +248,6 @@ export default function AboutPage() {
         </div>
       </section>
 
-      {/* ── Press / Awards ── */}
-      <section className="py-16 px-6">
-        <div className="max-w-4xl mx-auto text-center">
-          <div className="flex items-center justify-center gap-3 mb-10">
-            <Award size={24} className="text-ios-orange" />
-            <h2 className="text-2xl font-bold text-foreground">As featured in</h2>
-          </div>
-          <div className="flex flex-wrap items-center justify-center gap-8 opacity-40">
-            {["Forbes", "TechCrunch", "The Guardian", "Wired", "Fast Company"].map((outlet) => (
-              <span key={outlet} className="text-xl font-bold text-foreground tracking-tight">
-                {outlet}
-              </span>
-            ))}
-          </div>
-        </div>
-      </section>
-
       {/* ── CTA ── */}
       <section className="py-24 px-6 bg-background-secondary">
         <div className="max-w-4xl mx-auto">
@@ -282,12 +259,12 @@ export default function AboutPage() {
               style={{ animationDelay: "1.5s" }}
             />
             <div className="relative z-10">
-              <Globe size={40} className="text-primary mx-auto mb-6" />
+              <Users size={40} className="text-primary mx-auto mb-6" />
               <h2 className="text-4xl md:text-5xl font-bold mb-6 text-foreground">
                 Join the community
               </h2>
               <p className="text-xl text-muted-foreground mb-10 max-w-2xl mx-auto leading-relaxed">
-                Thousands of people are already doing their best work with Actually Doing.
+                People like you are already doing their best work with Actually Doing.
                 Your spot is waiting.
               </p>
               <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
